@@ -192,7 +192,13 @@ class Agent:
     """Convenience wrapper: compile once, then ``agent.ask(question)``."""
 
     def __init__(self, brain: Brain | None = None, **kwargs):
-        self.graph = build_graph(brain, **kwargs)
+        self.brain = brain or default_brain()
+        self.graph = build_graph(self.brain, **kwargs)
+
+    @property
+    def mode(self) -> str:
+        """Which brain answers by default: "claude" or "offline" (a failed call can still fall back)."""
+        return self.brain.name
 
     def ask(self, question: str) -> AgentResponse:
         start = time.perf_counter()

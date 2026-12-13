@@ -3,8 +3,33 @@
 An agent that answers basketball questions by combining **SQL over player game logs** with
 **retrieval over scouting reports**, and cites where each claim came from.
 
-Current status: the data layer, RAG index and LangGraph agent are done. The FastAPI/Docker service
-comes next.
+It runs as a Dockerized FastAPI service: `POST /query` returns the answer, the route it took, the SQL
+it ran and its citations as structured JSON.
+
+## Architecture
+
+```
+                         POST /query {"question": ...}
+                                     │
+                          FastAPI (api/app.py)  ── timing middleware: X-Request-ID, X-Process-Time-Ms, logs
+                                     │
+                 ┌──────── LangGraph agent (agent/graph.py) ────────┐
+                 │                                                  │
+                 │   route ──► sql ──(error)──► repair_sql          │
+                 │     │        │                                   │
+                 │     │        ▼                                   │
+                 │     └────► rag ──► synthesize                    │
+                 └──────┬───────────┬────────────────┬─────────────┘
+                        ▼           ▼                ▼
+              SQLite game logs   ChromaDB        Claude (plan + answer,
+              (read-only,        383 chunks,     structured outputs)
+               2,586 games)      MiniLM ONNX     or offline fallback
+                                     │
+              AgentResponse JSON: answer, route, players, citations, sql, latency_ms, timings_ms
+```
+
+The router picks `sql` (numbers), `rag` (scouting prose) or `both`, and writes the SQL in the same
+model call. On `both`, SQL runs first so it can find the player for questions that don't name one.
 
 | component | status | numbers |
 |---|---|---|
@@ -13,7 +38,7 @@ comes next.
 | ChromaDB index | done | **383 chunks** with citation metadata |
 | Retrieval eval | done | 30 queries: **93% hit@5**, 93% hit@3, 77% hit@1 |
 | LangGraph router agent | done | routes to SQL, RAG or both; safe SQL tool; cited answers; 50-question routing eval |
-| FastAPI + Docker | next | |
+| FastAPI + Docker | done | `POST /query`, `/health`; offline p95 **251 ms**; Claude-mode latency: measure with `nba-bench` (see below) |
 
 ## Quick start
 
@@ -28,8 +53,49 @@ nba-index                     # chunk + embed + store in data/chroma
 nba-eval                      # retrieval metrics; --sweep to tune, --show-misses to debug
 nba-ask "How does SGA generate steals?"   # ask the agent; prints the JSON response
 nba-agent-eval --write        # routing + evidence eval over 50 questions
+nba-serve                     # the HTTP API on :8000 (add --offline for no API calls)
+nba-bench --write             # latency of the running API over the 50 questions
 pytest
 ```
+
+## Run the API
+
+```bash
+docker compose up --build                     # or, without Docker: nba-serve
+curl -s localhost:8000/health
+curl -s localhost:8000/query -H 'content-type: application/json' \
+     -d '{"question": "Which rookie led the NBA in blocks?"}'
+```
+
+Open <http://localhost:8000/docs> for the interactive docs. Put `ANTHROPIC_API_KEY=...` in your shell or
+in a `.env` file next to `docker-compose.yml` (both are git-ignored); with no key the service runs in
+offline mode. The image bakes in the SQLite DB, the reports, the Chroma index and the embedding model,
+so the container starts in about a second and downloads nothing.
+
+Example response (trimmed):
+
+```json
+{
+  "question": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+  "answer": "From the game logs [S1]: ... Victor Wembanyama | 2023-24 | 71 | 3.6 ... [R1]",
+  "route": "both",
+  "players": ["victor-wembanyama"],
+  "citations": [
+    {"id": "S1", "kind": "sql", "label": "NBA.com game logs (SQLite)", "source": "data/nba.sqlite",
+     "sql": "SELECT name, season, games, bpg FROM player_season_averages WHERE season = '2023-24' ORDER BY bpg DESC LIMIT 5"},
+    {"id": "R1", "kind": "report", "label": "Victor Wembanyama - Defense and Intangibles Report - Defensive Role",
+     "source": "data/reports/victor-wembanyama/defense.md", "chunk_id": "victor-wembanyama/defense#defensive-role-0"}
+  ],
+  "sql": ["SELECT name, season, games, bpg FROM player_season_averages ..."],
+  "mode": "offline",
+  "latency_ms": 282.8,
+  "timings_ms": {"route": 12.3, "sql_1": 3.2, "rag": 259.6, "synthesize": 0.1},
+  "warnings": []
+}
+```
+
+Settings (env vars): `NBA_LLM` (auto/claude/offline), `NBA_LLM_MODEL` (default `claude-opus-5-5`),
+`NBA_LLM_EFFORT` (low), `NBA_LLM_TIMEOUT` (20 s per model call), `LOG_LEVEL`.
 
 `data/nba.sqlite` is committed, so you can skip `nba-ingest`. The Chroma index is not committed;
 build it with `nba-index`.
@@ -68,6 +134,10 @@ src/nba_agent/
   agent/retrieval_tool.py     player-filtered report search
   agent/offline.py            keyword router, SQL templates, template answers
   agent/entities.py           player / opponent name matching
+  api/app.py                  FastAPI app: lifespan loading, /query, /health, timing middleware
+  api/schemas.py              request / health / error bodies
+  eval/latency_bench.py       p50/p95 latency of the running API
+Dockerfile, docker-compose.yml
 scripts/generate_season_reviews.py
 data/nba.sqlite               game logs
 data/reports/<player>/        offense.md, defense.md, season-review-2023-24.md
@@ -75,6 +145,7 @@ eval/queries.jsonl            30 labelled test queries
 eval/results.md               tuning results and caveats
 eval/agent_queries.jsonl      50 routing questions (40 dev, 10 held out)
 eval/agent_results_*.md       agent eval output per mode
+eval/latency_*.md             latency benchmark output per mode
 docs/walkthrough.md           how and why each piece was built
 ```
 
@@ -116,3 +187,26 @@ misses (a question naming no player, and a cross-player games-played question) n
 The keyword router was written while looking at the dev questions, so its dev score is overfit; the
 held-out 60% is the honest number for it, and the reason Claude does the routing. Run
 `nba-agent-eval --write` with credentials to produce `eval/agent_results_claude.md`.
+
+## Latency
+
+Target: under 4.0 s per response, measured end to end from the client. `nba-bench` sends the 50 eval
+questions to the running API and reports p50, p95, max and the share under 4.0 s.
+
+| mode | requests | p50 | p95 | max | under 4.0 s |
+|---|---|---|---|---|---|
+| offline ([eval/latency_offline.md](eval/latency_offline.md)) | 150 | 193 ms | 251 ms | 431 ms | 100% |
+| Claude | not measured yet | | | | |
+
+The offline number is the floor: SQL, retrieval and HTTP overhead without model calls. The build
+sandbox has no Anthropic API key, so the Claude row has to be measured on a machine with one:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+docker compose up -d --build
+nba-bench --repeat 2 --write     # writes eval/latency_claude.md
+```
+
+Claude mode makes two model calls per question (plan, synthesize), so those will dominate. If p95 is
+over 4.0 s, see the levers in [docs/walkthrough.md](docs/walkthrough.md#stage-10-latency-benchmark-evallatency_benchpy-nba-bench).
+
