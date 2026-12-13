@@ -4,7 +4,7 @@ This walks through how the project is built, in the order it was built, and why 
 way it does. Read it with the code open next to it.
 
 ```
-config/players.yaml ──► players.py ──► ingest.py ──► data/nba.sqlite ──► (SQL tool, later)
+config/players.yaml ──► players.py ──► ingest.py ──► data/nba.sqlite ──► agent/sql_tool.py ─┐
                                             │
                                             ▼
                    scripts/generate_season_reviews.py ──► data/reports/<player>/*.md
@@ -14,6 +14,10 @@ config/players.yaml ──► players.py ──► ingest.py ──► data/nba.
                                        rag/store.py ──► ChromaDB (data/chroma)
                                             │
                                   eval/retrieval_eval.py ──► eval/results.md
+                                            │
+                                  agent/retrieval_tool.py ──► agent/graph.py ◄──────────┘
+                                                                   │
+                                                  eval/agent_eval.py, nba-ask
 ```
 
 ## Stage 0: Project layout
@@ -129,10 +133,161 @@ chunk_index, source_path, sources, date.
 - Outcome: dense, 60 words, 10-word overlap gives **93% hit@5 and 77% hit@1**. The full tuning story
   and the caveats are in `eval/results.md`.
 
+## Stage 8: The LangGraph agent (`src/nba_agent/agent/`)
+
+### What LangGraph is, in one paragraph
+
+LangGraph runs a **state machine**. You define a state (a typed dict), some **nodes** (plain Python
+functions that take the state and return a partial update), and **edges** between them. A
+**conditional edge** is a function that looks at the state and returns the name of the next node.
+LangGraph merges each node's update into the state and follows the edges until it reaches `END`.
+That's all this agent uses. There is no "LLM decides which tool to call in a loop" here: the model
+makes one routing decision, and the graph's edges carry it out. That keeps the agent predictable,
+testable and fast.
+
+### The graph (`agent/graph.py`)
+
+```
+                       ┌─────────── route = rag ──────────┐
+                       │                                  ▼
+    START ─► route ────┤                                 rag ─► synthesize ─► END
+                       │                                  ▲          ▲
+                       └─ route = sql/both ─► sql ─ both ─┘          │
+                                              │ ▲  └──── sql only ───┘
+                                     error,   ▼ │
+                                   1st try   repair_sql
+```
+
+| node | does | model call? |
+|---|---|---|
+| `route` | asks the brain for a `Plan`: route, players, SQL, search query | yes (1) |
+| `sql` | runs the planned query through the safe SQL tool | no |
+| `repair_sql` | on a SQL error, asks the brain to fix the query, once | only on error |
+| `rag` | player-filtered search over the Chroma index | no |
+| `synthesize` | writes the answer from numbered sources and cites them | yes (2) |
+
+Print the real graph any time with `build_graph().get_graph().draw_mermaid()`.
+
+**State and reducers (`agent/models.py`).** `AgentState` is a `TypedDict`. Most keys are simply
+overwritten by whichever node wrote last. `timings_ms`, `warnings` and `sql_history` are declared with
+`Annotated[..., reducer]`, which tells LangGraph to *combine* updates instead (merge dicts, concatenate
+lists). That's how every node adds its own timing without knowing about the others.
+
+### Design decision 1: plan and SQL in one call
+
+The router doesn't just pick a label; it returns the SQL too. A separate "write SQL" call would add a
+full model round trip to every stats question, and step 5 has a 4-second budget. So the worst case is
+two model calls (plan, synthesize), plus a third only if the SQL fails.
+
+### Design decision 2: SQL before RAG on "both"
+
+The retrieval eval had two misses that RAG can't fix by itself:
+
+- **q11, "Which rookie led the NBA in blocks...?"** names no player, so retrieval can't filter, and the
+  embedding latched onto the wrong report. On the `both` route the graph runs SQL *first*
+  (`ORDER BY bpg DESC` finds Wembanyama), and the `rag` node takes the player from the first SQL row
+  to filter the search. Now the right section comes back.
+- **q27, "Which player played 79 games in back-to-back seasons?"** is an aggregate across every player.
+  No single report chunk holds it. It's a two-line SQL query (`GROUP BY player_id HAVING MIN(games) >= 79`).
+
+### Design decision 3: structured outputs, then verify anyway
+
+`ClaudeBrain` (`agent/llm.py`) calls `client.beta.messages.parse(..., output_format=Plan)`. The SDK
+turns the Pydantic model into a JSON schema, the API constrains the reply to it, and the SDK parses it
+back into a `Plan`. So there's no "please reply in JSON" prompting and no brittle parsing. The `route`
+node still checks the plan: unknown player slugs are dropped, players the name matcher found
+(`agent/entities.py`) are added, and a stats route with no SQL becomes a RAG route.
+
+Other settings, and why:
+
+- **Model `claude-opus-5-5` at `effort: "low"`.** Routing and short grounded answers don't need deep
+  reasoning, and low effort keeps latency down. Change with `NBA_LLM_MODEL` / `NBA_LLM_EFFORT`.
+- **`fallbacks: "default"`** (beta `server-side-fallback-2026-07-01`). If a safety classifier declines
+  a request by mistake, the API retries on a fallback model inside the same call instead of failing.
+- **The schema in the prompt is read from the database** (`describe_schema`), so it can't drift from
+  the real tables.
+
+### Design decision 4: the SQL tool assumes the SQL is hostile (`agent/sql_tool.py`)
+
+The model writes the SQL, so it's treated as untrusted input. Four layers, and the tests try to get past
+each one (`tests/test_sql_tool.py`):
+
+1. **String check:** one statement, must start with `SELECT` or `WITH`. This only exists to give a clear
+   error message. String checks alone can be fooled, for example `WITH x AS (SELECT 1) DELETE FROM players`
+   starts with `WITH`.
+2. **Read-only connection:** `file:...?mode=ro`. SQLite itself refuses writes.
+3. **Authorizer:** `conn.set_authorizer(...)` is called by SQLite for every action while it *compiles*
+   the query. Only SELECT, READ, FUNCTION and RECURSIVE are allowed, and `load_extension` is denied.
+   This is what stops the `WITH ... DELETE` example, before anything runs.
+4. **Limits:** a progress handler aborts after 2 seconds (a runaway recursive CTE), and results are
+   capped at 200 rows.
+
+The tool never raises: errors come back in `SQLResult.error`, which is what lets the graph route to
+`repair_sql` instead of crashing.
+
+### Design decision 5: citations by number, mapped back by code
+
+Synthesis gets sources labelled `[S1]` (the SQL result, with its query) and `[R1]`..`[Rn]` (report
+chunks, with their `sources` metadata, including "AI-drafted" where that's true). The model only writes
+those short ids. The code maps them back to real `Citation` objects (report path, chunk id, or the SQL
+that produced the numbers). The model never types a file path, so it can't invent one.
+
+### Design decision 6: an offline brain
+
+`OfflineBrain` implements the same three methods with a keyword router, SQL templates and a template
+answer (`agent/offline.py`). It exists for three reasons:
+
+- The agent, the eval and the tests all run with no API key (CI, or a fresh clone).
+- **Graceful degradation:** if the Claude call fails (network, auth, refusal), the node catches it,
+  records a warning in the response, and uses the offline path instead of returning an error.
+- It's a **baseline**. The eval below shows why it isn't good enough on its own.
+
+### Routing eval (`eval/agent_queries.jsonl`, `nba-agent-eval`)
+
+50 questions. Each lists the acceptable routes (some questions are fine as `rag` or `both`) and how to
+check the evidence: report sections for retrieval, and strings the SQL rows must contain.
+
+- **dev (40):** the 30 retrieval-eval questions plus 10 stat questions.
+- **holdout (10):** written *after* the keyword router was frozen and never used to tune it.
+
+Offline results:
+
+| split | route accuracy | evidence found |
+|---|---|---|
+| dev | 100% | 100% |
+| holdout | 60% | 60% |
+
+Two lessons are in that table. First, routing fixes the retrieval misses: on the original 30
+questions, evidence found goes from 93% (RAG only) to 100%. Second, the keyword router is **overfit**.
+It was written while looking at the dev questions, so 100% there means little, and it misses 4 of 10 new
+questions ("shot the best from three", "best scoring nights", "improve his efficiency", "best rebounder
+among the guards"). That's a textbook case for a held-out split, and it's the reason Claude does the
+routing. Run `nba-agent-eval --write` with credentials to get the Claude numbers.
+
+### Tests (`tests/test_routing.py`, `tests/test_claude_brain.py`)
+
+- **Router unit tests:** player and opponent matching edge cases ("Green" vs "a green light", two
+  players named Tyrese), and the keyword router on clear-cut questions, including q11 and q27.
+- **Graph wiring tests:** a `ScriptedBrain` returns a fixed plan and a `FakeCollection` stands in for
+  Chroma, so the tests need no key and no embedding model. They use `graph.stream()` to record which nodes
+  ran in which order: `rag` skips `sql`, `both` runs `sql` then `rag`, a broken query goes through
+  `repair_sql` exactly once, `DROP TABLE` from the "model" never runs, and a failing router falls back.
+- **Claude request tests:** an `httpx2.MockTransport` captures the HTTP request the SDK sends. They check
+  the model, effort, JSON schema format and fallback header, and that the reply parses into `Plan`.
+
+### Try it
+
+```bash
+nba-ask "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?"
+nba-ask --offline "Which player played 79 games in back-to-back seasons?"
+```
+
+The JSON has `route`, `players`, `answer`, `citations`, `sql`, `mode`, `latency_ms`, `timings_ms` (per
+node) and `warnings`. That's the response body FastAPI will return in step 5.
+
 ## What comes next
 
-1. **LangGraph agent:** a router node classifies each question as stats (SQL), scouting (RAG) or both.
-   The SQL node runs read-only queries through `db.connect(read_only=True)`. The RAG node calls
-   `retrieve(...)` with the player filter. A synthesis node writes the answer with citations.
-2. **FastAPI:** `POST /query` returns a Pydantic model (answer, citations, sql_used, latency_ms).
-3. **Docker:** the image bakes in `nba.sqlite` and builds the Chroma index at startup.
+1. **FastAPI:** `POST /query` returns `AgentResponse` as JSON. Compile the graph once at startup (the
+   first retrieval loads the ONNX embedding model, about 0.4 s), and log `timings_ms` to see where the
+   4-second budget goes.
+2. **Docker:** the image bakes in `nba.sqlite` and builds the Chroma index at startup.

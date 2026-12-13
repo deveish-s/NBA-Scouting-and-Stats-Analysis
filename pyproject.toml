@@ -9,7 +9,9 @@ description = "NBA scouting & stats analysis agent: SQL game logs + RAG over sco
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "anthropic>=2.20",
     "chromadb>=1.0",
+    "langgraph>=1.0",
     "nba_api>=1.4",
     "pandas>=2.0",
     "pyyaml>=6.0",
@@ -22,6 +24,8 @@ dev = ["pytest>=8"]
 nba-ingest = "nba_agent.data.ingest:main"
 nba-index = "nba_agent.rag.index:main"
 nba-eval = "nba_agent.eval.retrieval_eval:main"
+nba-ask = "nba_agent.agent.cli:main"
+nba-agent-eval = "nba_agent.eval.agent_eval:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
