@@ -8,6 +8,36 @@ An agent that answers basketball questions by combining **SQL over player game l
 It runs as a Dockerized FastAPI service: `POST /query` returns the answer, the route it took, the SQL
 it ran and its citations as structured JSON.
 
+## Demo
+
+Captured from the Docker container running locally (Claude mode), queried through the Swagger UI at
+`http://localhost:8000/docs`.
+
+**A live query, end to end.** "How many blocks did Wemby have in 2023-24?" The agent resolves the
+nickname to `victor-wembanyama`, routes to `sql`, writes and runs the query, and answers with a
+citation to the game logs (254 blocks, 3.6 per game, 71 games) in about 4 s.
+
+![Live query in Swagger: Wembanyama blocks](docs/media/demo-wemby-blocks.gif)
+
+**SQL + scouting reports in one answer.** "Why did Tatum's scoring drop in 2023-24?" routes to `both`:
+the numbers come from the game logs `[S1]` and the context from season-review report chunks (`[R1]`, `[R4]`, `[R5]`),
+each citation carrying its source file and chunk id. The agent also says what the sources *can't*
+explain instead of guessing.
+
+![Tatum question routed to both, with SQL and report citations](docs/media/query-both-tatum.png)
+
+**Transparent SQL.** "What was LeBron's scoring average against the Suns in 2023-24?" routes to `sql`.
+The exact query the model wrote is returned in the response, so every number can be checked
+(24.4 ppg over 5 games vs PHX).
+
+![LeBron vs Suns routed to sql, with the generated query](docs/media/query-sql-lebron-suns.png)
+
+**It really runs in Docker.** `docker compose up --build` builds the image and the API starts with the index
+and database loaded (`chunks=383 games=2586`). Each `POST /query` logs one structured line with the
+route, players, per-node timings and citation count.
+
+![Docker compose startup and structured query log](docs/media/docker-startup-logs.png)
+
 ## Architecture
 
 ```
