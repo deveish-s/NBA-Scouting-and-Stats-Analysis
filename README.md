@@ -19,6 +19,13 @@ citation to the game logs (254 blocks, 3.6 per game, 71 games) in about 4 s.
 
 ![Live query in Swagger: Wembanyama blocks](docs/media/demo-wemby-blocks.gif)
 
+**Scouting-report retrieval.** "How do defenses try to slow down Stephen Curry when he doesn't have
+the ball?" has no number to look up, so the agent routes to `rag`: it pulls chunks from Curry's
+defense and offense reports in ChromaDB and writes a game-plan answer where every claim carries a
+report citation (`[R1]`, `[R2]`, `[R4]`, `[R5]`) pointing to the exact file and chunk id.
+
+![Curry off-ball defense question routed to rag, with report citations](docs/media/demo-curry-off-ball-defense.gif)
+
 **SQL + scouting reports in one answer.** "Why did Tatum's scoring drop in 2023-24?" routes to `both`:
 the numbers come from the game logs `[S1]` and the context from season-review report chunks (`[R1]`, `[R4]`, `[R5]`),
 each citation carrying its source file and chunk id. The agent also says what the sources *can't*
