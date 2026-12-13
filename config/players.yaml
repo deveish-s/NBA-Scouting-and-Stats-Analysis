@@ -1,0 +1,27 @@
+# The 20 players the agent covers. Edit this list, then re-run `nba-ingest`.
+# Only `name` is required. `player_id` (NBA.com personId) is looked up from
+# nba_api's offline player table when omitted. `team` and `position` are
+# display metadata for the reports and the agent.
+#
+# DRAFT LIST: waiting for Dev's picks before any data is pulled.
+players:
+  - {name: Nikola Jokic,            team: DEN, position: C}
+  - {name: Luka Doncic,             team: DAL, position: PG}
+  - {name: Shai Gilgeous-Alexander, team: OKC, position: PG}
+  - {name: Giannis Antetokounmpo,   team: MIL, position: PF}
+  - {name: Jayson Tatum,            team: BOS, position: SF}
+  - {name: Joel Embiid,             team: PHI, position: C}
+  - {name: Stephen Curry,           team: GSW, position: PG}
+  - {name: LeBron James,            team: LAL, position: SF}
+  - {name: Kevin Durant,            team: PHX, position: PF}
+  - {name: Anthony Edwards,         team: MIN, position: SG}
+  - {name: Devin Booker,            team: PHX, position: SG}
+  - {name: Anthony Davis,           team: LAL, position: C}
+  - {name: Donovan Mitchell,        team: CLE, position: SG}
+  - {name: Jalen Brunson,           team: NYK, position: PG}
+  - {name: Tyrese Haliburton,       team: IND, position: PG}
+  - {name: Victor Wembanyama,       team: SAS, position: C}
+  - {name: Domantas Sabonis,        team: SAC, position: C}
+  - {name: "De'Aaron Fox",          team: SAC, position: PG}
+  - {name: Bam Adebayo,             team: MIA, position: C}
+  - {name: Damian Lillard,          team: MIL, position: PG}
