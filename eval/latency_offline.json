@@ -1,0 +1,2172 @@
+{
+ "summary": {
+  "requests": 150,
+  "errors": 0,
+  "modes": [
+   "offline"
+  ],
+  "p50_ms": 192.9,
+  "p95_ms": 251.3,
+  "max_ms": 430.7,
+  "mean_ms": 153.0,
+  "under_target": 1.0,
+  "agent_p50_ms": 189.8,
+  "with_warnings": 0,
+  "by_route": {
+   "both": {
+    "n": 30,
+    "p50_ms": 200.6,
+    "p95_ms": 237.5
+   },
+   "rag": {
+    "n": 75,
+    "p50_ms": 201.2,
+    "p95_ms": 392.6
+   },
+   "sql": {
+    "n": 45,
+    "p50_ms": 7.5,
+    "p95_ms": 9.6
+   }
+  },
+  "node_mean_ms": {
+   "route": 0.4,
+   "rag": 208.6,
+   "synthesize": 0.1,
+   "sql": 2.0
+  },
+  "target_ms": 4000.0
+ },
+ "rows": [
+  {
+   "question": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+   "client_ms": 286.2,
+   "error": null,
+   "agent_ms": 281.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 276.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+   "client_ms": 251.3,
+   "error": null,
+   "agent_ms": 248.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 244.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injuries has Kevin Durant dealt with and how many games did he play?",
+   "client_ms": 214.9,
+   "error": null,
+   "agent_ms": 211.5,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 1.1,
+    "sql_1": 3.5,
+    "rag": 202.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did LeBron's three-point shooting change between 2022-23 and 2023-24?",
+   "client_ms": 232.0,
+   "error": null,
+   "agent_ms": 228.3,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.0,
+    "rag": 221.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What kind of passer is James Harden in pick-and-roll?",
+   "client_ms": 206.4,
+   "error": null,
+   "agent_ms": 203.1,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 199.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Jayson Tatum's scoring average go down in 2023-24?",
+   "client_ms": 183.8,
+   "error": null,
+   "agent_ms": 180.7,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.2,
+    "rag": 175.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Tell me about Luka Doncic's 73-point game",
+   "client_ms": 177.8,
+   "error": null,
+   "agent_ms": 174.9,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.6,
+    "rag": 171.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does SGA generate steals on defense?",
+   "client_ms": 213.8,
+   "error": null,
+   "agent_ms": 210.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 207.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is fouling Giannis a good strategy given his free throw shooting?",
+   "client_ms": 219.8,
+   "error": null,
+   "agent_ms": 216.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 212.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What moves does Jalen Brunson use to score without elite athleticism?",
+   "client_ms": 229.9,
+   "error": null,
+   "agent_ms": 226.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 223.9,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+   "client_ms": 229.0,
+   "error": null,
+   "agent_ms": 225.9,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 1.3,
+    "sql_1": 3.1,
+    "rag": 217.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What does Wembanyama most need to improve physically?",
+   "client_ms": 235.0,
+   "error": null,
+   "agent_ms": 231.7,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.1,
+    "rag": 224.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led the league in assists while barely turning the ball over?",
+   "client_ms": 9.3,
+   "error": null,
+   "agent_ms": 6.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Haliburton's hamstring injury affect his shooting?",
+   "client_ms": 211.3,
+   "error": null,
+   "agent_ms": 208.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 205.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Jokic two-man game with Jamal Murray and his passing",
+   "client_ms": 218.7,
+   "error": null,
+   "agent_ms": 215.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 212.5,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Nikola Jokic a good rim protector?",
+   "client_ms": 215.5,
+   "error": null,
+   "agent_ms": 212.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 209.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Devin Booker's role change after Durant and Beal arrived in Phoenix?",
+   "client_ms": 430.7,
+   "error": null,
+   "agent_ms": 428.1,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 425.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Draymond Green miss so many games in 2023-24?",
+   "client_ms": 209.1,
+   "error": null,
+   "agent_ms": 206.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 203.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Draymond create offense in the short roll?",
+   "client_ms": 199.8,
+   "error": null,
+   "agent_ms": 197.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 194.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What changed for Tyrese Maxey after the Harden trade?",
+   "client_ms": 393.3,
+   "error": null,
+   "agent_ms": 390.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 387.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Can Bam Adebayo shoot threes?",
+   "client_ms": 221.5,
+   "error": null,
+   "agent_ms": 218.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 215.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Bam Adebayo switching onto guards and anchoring Miami's defense",
+   "client_ms": 188.4,
+   "error": null,
+   "agent_ms": 185.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 182.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+   "client_ms": 201.7,
+   "error": null,
+   "agent_ms": 198.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 195.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injury kept Cade Cunningham out for most of 2022-23?",
+   "client_ms": 246.4,
+   "error": null,
+   "agent_ms": 243.3,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.9,
+    "rag": 236.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How bad was Detroit's record with Cade on the floor?",
+   "client_ms": 229.8,
+   "error": null,
+   "agent_ms": 226.6,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.3,
+    "rag": 219.2,
+    "synthesize": 0.2
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Anthony Edwards' career high and best scoring games of 2023-24",
+   "client_ms": 6.0,
+   "error": null,
+   "agent_ms": 3.2,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which player has never missed time and played 79 games in back-to-back seasons?",
+   "client_ms": 6.9,
+   "error": null,
+   "agent_ms": 4.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.2,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell home vs road scoring splits",
+   "client_ms": 5.3,
+   "error": null,
+   "agent_ms": 3.0,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Jokic record in 2023-24?",
+   "client_ms": 4.5,
+   "error": null,
+   "agent_ms": 2.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who should guard Luka Doncic and how do teams attack him on defense?",
+   "client_ms": 205.9,
+   "error": null,
+   "agent_ms": 202.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 199.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What did Nikola Jokic average in 2023-24?",
+   "client_ms": 9.4,
+   "error": null,
+   "agent_ms": 5.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led our 20 players in blocks per game in 2023-24?",
+   "client_ms": 7.7,
+   "error": null,
+   "agent_ms": 4.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who averaged the most assists in 2022-23?",
+   "client_ms": 6.6,
+   "error": null,
+   "agent_ms": 4.0,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 1.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Luka Doncic's last 5 games",
+   "client_ms": 5.4,
+   "error": null,
+   "agent_ms": 2.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Jayson Tatum score against the Knicks?",
+   "client_ms": 213.5,
+   "error": null,
+   "agent_ms": 210.0,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.4,
+    "rag": 206.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Compare Stephen Curry and James Harden's true shooting percentage",
+   "client_ms": 9.6,
+   "error": null,
+   "agent_ms": 6.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which players played at least 75 games in 2022-23?",
+   "client_ms": 8.4,
+   "error": null,
+   "agent_ms": 5.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Luka Doncic have in 2023-24?",
+   "client_ms": 5.6,
+   "error": null,
+   "agent_ms": 2.9,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What was Giannis's free throw percentage in 2023-24?",
+   "client_ms": 8.1,
+   "error": null,
+   "agent_ms": 5.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who had the most turnovers per game in 2023-24?",
+   "client_ms": 8.4,
+   "error": null,
+   "agent_ms": 5.8,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What's Devin Booker's scoring average across both seasons?",
+   "client_ms": 7.4,
+   "error": null,
+   "agent_ms": 4.8,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.3,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why is Anthony Edwards considered a strong perimeter defender?",
+   "client_ms": 188.3,
+   "error": null,
+   "agent_ms": 185.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 182.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which of the 20 players shot the best from three in 2023-24?",
+   "client_ms": 197.2,
+   "error": null,
+   "agent_ms": 193.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 190.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Jalen Brunson's size affect him on defense?",
+   "client_ms": 187.1,
+   "error": null,
+   "agent_ms": 184.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 180.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many games did Kevin Durant miss in 2022-23 and why?",
+   "client_ms": 204.5,
+   "error": null,
+   "agent_ms": 201.3,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.2,
+    "rag": 195.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Steph Curry's best scoring nights in 2023-24",
+   "client_ms": 197.1,
+   "error": null,
+   "agent_ms": 193.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 190.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What makes Jokic such a good passer for a center?",
+   "client_ms": 193.3,
+   "error": null,
+   "agent_ms": 190.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 187.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Did Tyrese Maxey improve his efficiency in 2023-24 compared to 2022-23?",
+   "client_ms": 200.6,
+   "error": null,
+   "agent_ms": 197.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 194.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who was the best rebounder among the guards?",
+   "client_ms": 197.7,
+   "error": null,
+   "agent_ms": 194.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 191.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What is Cade Cunningham's biggest weakness on offense?",
+   "client_ms": 176.1,
+   "error": null,
+   "agent_ms": 173.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 170.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+   "client_ms": 212.3,
+   "error": null,
+   "agent_ms": 209.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 206.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+   "client_ms": 193.7,
+   "error": null,
+   "agent_ms": 190.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 188.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injuries has Kevin Durant dealt with and how many games did he play?",
+   "client_ms": 200.6,
+   "error": null,
+   "agent_ms": 197.4,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.5,
+    "rag": 190.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did LeBron's three-point shooting change between 2022-23 and 2023-24?",
+   "client_ms": 200.6,
+   "error": null,
+   "agent_ms": 197.6,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "sql_1": 3.0,
+    "rag": 190.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What kind of passer is James Harden in pick-and-roll?",
+   "client_ms": 177.9,
+   "error": null,
+   "agent_ms": 175.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 172.2,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Jayson Tatum's scoring average go down in 2023-24?",
+   "client_ms": 227.2,
+   "error": null,
+   "agent_ms": 224.2,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.2,
+    "rag": 218.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Tell me about Luka Doncic's 73-point game",
+   "client_ms": 223.9,
+   "error": null,
+   "agent_ms": 221.0,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.7,
+    "rag": 216.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does SGA generate steals on defense?",
+   "client_ms": 223.4,
+   "error": null,
+   "agent_ms": 220.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 217.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is fouling Giannis a good strategy given his free throw shooting?",
+   "client_ms": 206.4,
+   "error": null,
+   "agent_ms": 203.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 200.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What moves does Jalen Brunson use to score without elite athleticism?",
+   "client_ms": 224.8,
+   "error": null,
+   "agent_ms": 222.1,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 218.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+   "client_ms": 186.7,
+   "error": null,
+   "agent_ms": 184.0,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.2,
+    "rag": 178.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What does Wembanyama most need to improve physically?",
+   "client_ms": 184.9,
+   "error": null,
+   "agent_ms": 181.5,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.5,
+    "rag": 175.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led the league in assists while barely turning the ball over?",
+   "client_ms": 9.8,
+   "error": null,
+   "agent_ms": 6.7,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.2,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Haliburton's hamstring injury affect his shooting?",
+   "client_ms": 196.0,
+   "error": null,
+   "agent_ms": 192.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 189.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Jokic two-man game with Jamal Murray and his passing",
+   "client_ms": 186.0,
+   "error": null,
+   "agent_ms": 182.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 180.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Nikola Jokic a good rim protector?",
+   "client_ms": 220.7,
+   "error": null,
+   "agent_ms": 217.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 214.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Devin Booker's role change after Durant and Beal arrived in Phoenix?",
+   "client_ms": 371.8,
+   "error": null,
+   "agent_ms": 368.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 365.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Draymond Green miss so many games in 2023-24?",
+   "client_ms": 200.2,
+   "error": null,
+   "agent_ms": 197.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 194.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Draymond create offense in the short roll?",
+   "client_ms": 186.7,
+   "error": null,
+   "agent_ms": 183.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 180.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What changed for Tyrese Maxey after the Harden trade?",
+   "client_ms": 392.6,
+   "error": null,
+   "agent_ms": 389.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 386.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Can Bam Adebayo shoot threes?",
+   "client_ms": 196.2,
+   "error": null,
+   "agent_ms": 193.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 190.0,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Bam Adebayo switching onto guards and anchoring Miami's defense",
+   "client_ms": 185.7,
+   "error": null,
+   "agent_ms": 182.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 180.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+   "client_ms": 192.9,
+   "error": null,
+   "agent_ms": 189.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 186.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injury kept Cade Cunningham out for most of 2022-23?",
+   "client_ms": 210.6,
+   "error": null,
+   "agent_ms": 207.4,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.2,
+    "rag": 201.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How bad was Detroit's record with Cade on the floor?",
+   "client_ms": 196.2,
+   "error": null,
+   "agent_ms": 193.2,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.1,
+    "rag": 186.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Anthony Edwards' career high and best scoring games of 2023-24",
+   "client_ms": 6.5,
+   "error": null,
+   "agent_ms": 3.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which player has never missed time and played 79 games in back-to-back seasons?",
+   "client_ms": 9.8,
+   "error": null,
+   "agent_ms": 6.9,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 3.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell home vs road scoring splits",
+   "client_ms": 7.0,
+   "error": null,
+   "agent_ms": 4.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Jokic record in 2023-24?",
+   "client_ms": 6.8,
+   "error": null,
+   "agent_ms": 4.1,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who should guard Luka Doncic and how do teams attack him on defense?",
+   "client_ms": 248.3,
+   "error": null,
+   "agent_ms": 245.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 241.9,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What did Nikola Jokic average in 2023-24?",
+   "client_ms": 9.0,
+   "error": null,
+   "agent_ms": 6.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.0,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led our 20 players in blocks per game in 2023-24?",
+   "client_ms": 8.8,
+   "error": null,
+   "agent_ms": 6.2,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.0,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who averaged the most assists in 2022-23?",
+   "client_ms": 8.1,
+   "error": null,
+   "agent_ms": 5.6,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Luka Doncic's last 5 games",
+   "client_ms": 5.4,
+   "error": null,
+   "agent_ms": 3.1,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Jayson Tatum score against the Knicks?",
+   "client_ms": 237.5,
+   "error": null,
+   "agent_ms": 234.9,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 0.6,
+    "rag": 230.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Compare Stephen Curry and James Harden's true shooting percentage",
+   "client_ms": 9.0,
+   "error": null,
+   "agent_ms": 6.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which players played at least 75 games in 2022-23?",
+   "client_ms": 8.6,
+   "error": null,
+   "agent_ms": 5.7,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Luka Doncic have in 2023-24?",
+   "client_ms": 6.0,
+   "error": null,
+   "agent_ms": 3.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What was Giannis's free throw percentage in 2023-24?",
+   "client_ms": 8.4,
+   "error": null,
+   "agent_ms": 5.9,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who had the most turnovers per game in 2023-24?",
+   "client_ms": 8.3,
+   "error": null,
+   "agent_ms": 6.0,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 3.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What's Devin Booker's scoring average across both seasons?",
+   "client_ms": 8.0,
+   "error": null,
+   "agent_ms": 5.8,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 3.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why is Anthony Edwards considered a strong perimeter defender?",
+   "client_ms": 218.8,
+   "error": null,
+   "agent_ms": 216.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 213.3,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which of the 20 players shot the best from three in 2023-24?",
+   "client_ms": 206.4,
+   "error": null,
+   "agent_ms": 203.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 200.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Jalen Brunson's size affect him on defense?",
+   "client_ms": 201.2,
+   "error": null,
+   "agent_ms": 198.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 195.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many games did Kevin Durant miss in 2022-23 and why?",
+   "client_ms": 231.1,
+   "error": null,
+   "agent_ms": 227.9,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.7,
+    "rag": 221.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Steph Curry's best scoring nights in 2023-24",
+   "client_ms": 214.4,
+   "error": null,
+   "agent_ms": 211.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 208.0,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What makes Jokic such a good passer for a center?",
+   "client_ms": 200.0,
+   "error": null,
+   "agent_ms": 197.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 194.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Did Tyrese Maxey improve his efficiency in 2023-24 compared to 2022-23?",
+   "client_ms": 188.5,
+   "error": null,
+   "agent_ms": 185.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 182.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who was the best rebounder among the guards?",
+   "client_ms": 209.0,
+   "error": null,
+   "agent_ms": 206.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 203.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What is Cade Cunningham's biggest weakness on offense?",
+   "client_ms": 192.0,
+   "error": null,
+   "agent_ms": 189.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 186.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+   "client_ms": 192.5,
+   "error": null,
+   "agent_ms": 189.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 187.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+   "client_ms": 209.6,
+   "error": null,
+   "agent_ms": 206.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.7,
+    "rag": 203.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injuries has Kevin Durant dealt with and how many games did he play?",
+   "client_ms": 199.6,
+   "error": null,
+   "agent_ms": 196.6,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.7,
+    "rag": 189.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did LeBron's three-point shooting change between 2022-23 and 2023-24?",
+   "client_ms": 186.4,
+   "error": null,
+   "agent_ms": 183.3,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.1,
+    "rag": 178.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What kind of passer is James Harden in pick-and-roll?",
+   "client_ms": 200.3,
+   "error": null,
+   "agent_ms": 197.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 194.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Jayson Tatum's scoring average go down in 2023-24?",
+   "client_ms": 193.7,
+   "error": null,
+   "agent_ms": 190.8,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "sql_1": 3.1,
+    "rag": 183.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Tell me about Luka Doncic's 73-point game",
+   "client_ms": 221.5,
+   "error": null,
+   "agent_ms": 218.5,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.5,
+    "rag": 214.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does SGA generate steals on defense?",
+   "client_ms": 206.2,
+   "error": null,
+   "agent_ms": 202.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 199.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is fouling Giannis a good strategy given his free throw shooting?",
+   "client_ms": 198.3,
+   "error": null,
+   "agent_ms": 195.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 192.0,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What moves does Jalen Brunson use to score without elite athleticism?",
+   "client_ms": 183.0,
+   "error": null,
+   "agent_ms": 180.1,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 177.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+   "client_ms": 184.2,
+   "error": null,
+   "agent_ms": 181.1,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.1,
+    "rag": 175.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What does Wembanyama most need to improve physically?",
+   "client_ms": 182.2,
+   "error": null,
+   "agent_ms": 179.2,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.3,
+    "rag": 173.9,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led the league in assists while barely turning the ball over?",
+   "client_ms": 7.9,
+   "error": null,
+   "agent_ms": 5.1,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.2,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Haliburton's hamstring injury affect his shooting?",
+   "client_ms": 199.5,
+   "error": null,
+   "agent_ms": 196.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 194.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Jokic two-man game with Jamal Murray and his passing",
+   "client_ms": 193.6,
+   "error": null,
+   "agent_ms": 190.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 187.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Is Nikola Jokic a good rim protector?",
+   "client_ms": 220.1,
+   "error": null,
+   "agent_ms": 217.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 213.8,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Devin Booker's role change after Durant and Beal arrived in Phoenix?",
+   "client_ms": 414.0,
+   "error": null,
+   "agent_ms": 411.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 407.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why did Draymond Green miss so many games in 2023-24?",
+   "client_ms": 183.9,
+   "error": null,
+   "agent_ms": 180.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 177.9,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Draymond create offense in the short roll?",
+   "client_ms": 207.4,
+   "error": null,
+   "agent_ms": 204.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 201.2,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What changed for Tyrese Maxey after the Harden trade?",
+   "client_ms": 385.8,
+   "error": null,
+   "agent_ms": 382.8,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 380.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Can Bam Adebayo shoot threes?",
+   "client_ms": 181.8,
+   "error": null,
+   "agent_ms": 178.9,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 176.6,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Bam Adebayo switching onto guards and anchoring Miami's defense",
+   "client_ms": 178.2,
+   "error": null,
+   "agent_ms": 175.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 172.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+   "client_ms": 187.4,
+   "error": null,
+   "agent_ms": 184.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 181.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What injury kept Cade Cunningham out for most of 2022-23?",
+   "client_ms": 177.4,
+   "error": null,
+   "agent_ms": 174.2,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.0,
+    "rag": 169.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How bad was Detroit's record with Cade on the floor?",
+   "client_ms": 185.7,
+   "error": null,
+   "agent_ms": 182.7,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.2,
+    "rag": 177.4,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Anthony Edwards' career high and best scoring games of 2023-24",
+   "client_ms": 5.3,
+   "error": null,
+   "agent_ms": 2.7,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which player has never missed time and played 79 games in back-to-back seasons?",
+   "client_ms": 6.9,
+   "error": null,
+   "agent_ms": 4.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Donovan Mitchell home vs road scoring splits",
+   "client_ms": 4.9,
+   "error": null,
+   "agent_ms": 2.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Jokic record in 2023-24?",
+   "client_ms": 4.8,
+   "error": null,
+   "agent_ms": 2.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who should guard Luka Doncic and how do teams attack him on defense?",
+   "client_ms": 179.7,
+   "error": null,
+   "agent_ms": 177.2,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 174.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What did Nikola Jokic average in 2023-24?",
+   "client_ms": 7.7,
+   "error": null,
+   "agent_ms": 4.6,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.2,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who led our 20 players in blocks per game in 2023-24?",
+   "client_ms": 7.2,
+   "error": null,
+   "agent_ms": 4.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.1,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who averaged the most assists in 2022-23?",
+   "client_ms": 6.3,
+   "error": null,
+   "agent_ms": 4.1,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 1.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Luka Doncic's last 5 games",
+   "client_ms": 4.5,
+   "error": null,
+   "agent_ms": 2.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.2,
+    "sql_1": 0.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How did Jayson Tatum score against the Knicks?",
+   "client_ms": 183.2,
+   "error": null,
+   "agent_ms": 180.6,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 0.4,
+    "rag": 176.5,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Compare Stephen Curry and James Harden's true shooting percentage",
+   "client_ms": 8.7,
+   "error": null,
+   "agent_ms": 6.2,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "sql_1": 3.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which players played at least 75 games in 2022-23?",
+   "client_ms": 7.7,
+   "error": null,
+   "agent_ms": 5.5,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "sql_1": 2.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many triple-doubles did Luka Doncic have in 2023-24?",
+   "client_ms": 5.3,
+   "error": null,
+   "agent_ms": 3.0,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 0.5,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What was Giannis's free throw percentage in 2023-24?",
+   "client_ms": 7.5,
+   "error": null,
+   "agent_ms": 5.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who had the most turnovers per game in 2023-24?",
+   "client_ms": 7.5,
+   "error": null,
+   "agent_ms": 5.4,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.8,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What's Devin Booker's scoring average across both seasons?",
+   "client_ms": 7.7,
+   "error": null,
+   "agent_ms": 5.3,
+   "route": "sql",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "sql_1": 2.7,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Why is Anthony Edwards considered a strong perimeter defender?",
+   "client_ms": 183.4,
+   "error": null,
+   "agent_ms": 180.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 178.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Which of the 20 players shot the best from three in 2023-24?",
+   "client_ms": 194.9,
+   "error": null,
+   "agent_ms": 191.4,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 188.1,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How does Jalen Brunson's size affect him on defense?",
+   "client_ms": 223.0,
+   "error": null,
+   "agent_ms": 219.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 216.5,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "How many games did Kevin Durant miss in 2022-23 and why?",
+   "client_ms": 227.3,
+   "error": null,
+   "agent_ms": 224.1,
+   "route": "both",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "sql_1": 2.8,
+    "rag": 217.0,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Steph Curry's best scoring nights in 2023-24",
+   "client_ms": 178.3,
+   "error": null,
+   "agent_ms": 175.3,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 172.4,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What makes Jokic such a good passer for a center?",
+   "client_ms": 204.9,
+   "error": null,
+   "agent_ms": 201.5,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.3,
+    "rag": 198.9,
+    "synthesize": 0.0
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Did Tyrese Maxey improve his efficiency in 2023-24 compared to 2022-23?",
+   "client_ms": 193.6,
+   "error": null,
+   "agent_ms": 190.7,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.6,
+    "rag": 187.5,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "Who was the best rebounder among the guards?",
+   "client_ms": 210.8,
+   "error": null,
+   "agent_ms": 207.6,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.5,
+    "rag": 202.6,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  },
+  {
+   "question": "What is Cade Cunningham's biggest weakness on offense?",
+   "client_ms": 223.5,
+   "error": null,
+   "agent_ms": 220.0,
+   "route": "rag",
+   "mode": "offline",
+   "timings_ms": {
+    "route": 0.4,
+    "rag": 216.7,
+    "synthesize": 0.1
+   },
+   "warnings": 0
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# docker compose up --build
+# Then: curl localhost:8000/health
+#
+# The API key comes from your shell or a .env file next to this one (never commit it):
+#   echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
+# With no key, the agent runs in offline mode (keyword router + template answers).
+services:
+  api:
+    build: .
+    image: nba-agent:latest
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      NBA_LLM: ${NBA_LLM:-auto}                  # auto | claude | offline
+      NBA_LLM_MODEL: ${NBA_LLM_MODEL:-claude-opus-5-5}
+      NBA_LLM_EFFORT: ${NBA_LLM_EFFORT:-low}
+      NBA_LLM_TIMEOUT: ${NBA_LLM_TIMEOUT:-20}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    # To change reports without rebuilding, mount them and rebuild the index inside:
+    #   volumes: ["./data/reports:/app/data/reports:ro"]
+    #   then: docker compose exec api python -m nba_agent.rag.index
+    restart: unless-stopped

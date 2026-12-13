@@ -11,14 +11,16 @@ requires-python = ">=3.10"
 dependencies = [
     "anthropic>=2.20",
     "chromadb>=1.0",
+    "fastapi>=0.115",
     "langgraph>=1.0",
     "nba_api>=1.4",
     "pandas>=2.0",
     "pyyaml>=6.0",
+    "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27"]
 
 [project.scripts]
 nba-ingest = "nba_agent.data.ingest:main"
@@ -26,6 +28,8 @@ nba-index = "nba_agent.rag.index:main"
 nba-eval = "nba_agent.eval.retrieval_eval:main"
 nba-ask = "nba_agent.agent.cli:main"
 nba-agent-eval = "nba_agent.eval.agent_eval:main"
+nba-serve = "nba_agent.api.app:main"
+nba-bench = "nba_agent.eval.latency_bench:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -28,6 +28,10 @@ from nba_agent.agent.offline import rule_plan, template_answer
 MODEL = os.getenv("NBA_LLM_MODEL", "claude-opus-5-5")
 EFFORT = os.getenv("NBA_LLM_EFFORT", "low")
 MAX_TOKENS = int(os.getenv("NBA_LLM_MAX_TOKENS", "4000"))
+# Per-call HTTP timeout and retries. The SDK defaults (10 minutes, 2 retries) suit batch jobs,
+# not an API with a latency target: a stuck call should fail fast so the node falls back offline.
+TIMEOUT_S = float(os.getenv("NBA_LLM_TIMEOUT", "20"))
+MAX_RETRIES = int(os.getenv("NBA_LLM_MAX_RETRIES", "1"))
 
 
 class Brain(Protocol):
@@ -99,7 +103,7 @@ class ClaudeBrain:
     def __init__(self, client=None, model: str = MODEL, effort: str = EFFORT):
         import anthropic
 
-        self.client = client or anthropic.Anthropic()
+        self.client = client or anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=MAX_RETRIES)
         self.model, self.effort = model, effort
 
     def _parse(self, system: str, user: str, output_format):

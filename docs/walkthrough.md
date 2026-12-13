@@ -18,6 +18,12 @@ config/players.yaml ──► players.py ──► ingest.py ──► data/nba.
                                   agent/retrieval_tool.py ──► agent/graph.py ◄──────────┘
                                                                    │
                                                   eval/agent_eval.py, nba-ask
+                                                                   │
+                              api/app.py (FastAPI) ◄───────────────┘
+                                   │
+                    Dockerfile + docker-compose.yml ──► container on :8000
+                                   │
+                         eval/latency_bench.py ──► eval/latency_<mode>.md
 ```
 
 ## Stage 0: Project layout
@@ -26,7 +32,7 @@ config/players.yaml ──► players.py ──► ingest.py ──► data/nba.
   import the installed package, not whatever happens to be in the current folder.
 - `config.py` holds every path and tunable. Each one can be overridden with an environment variable
   (`NBA_DB_PATH`, `NBA_CHUNK_MAX_WORDS`, and so on). Docker and FastAPI will need this later.
-- `pyproject.toml` registers three commands: `nba-ingest`, `nba-index` and `nba-eval`.
+- `pyproject.toml` registers the commands: `nba-ingest`, `nba-index`, `nba-eval`, `nba-ask`, `nba-agent-eval`, and (step 5) `nba-serve` and `nba-bench`.
 
 ## Stage 1: Roster
 
@@ -285,9 +291,154 @@ nba-ask --offline "Which player played 79 games in back-to-back seasons?"
 The JSON has `route`, `players`, `answer`, `citations`, `sql`, `mode`, `latency_ms`, `timings_ms` (per
 node) and `warnings`. That's the response body FastAPI will return in step 5.
 
-## What comes next
+## Stage 9: The HTTP service (`src/nba_agent/api/`)
 
-1. **FastAPI:** `POST /query` returns `AgentResponse` as JSON. Compile the graph once at startup (the
-   first retrieval loads the ONNX embedding model, about 0.4 s), and log `timings_ms` to see where the
-   4-second budget goes.
-2. **Docker:** the image bakes in `nba.sqlite` and builds the Chroma index at startup.
+Up to now the agent was a Python object (`Agent().ask(...)`) and a CLI. This stage puts it behind an
+HTTP API so any client (a web page, a notebook, `curl`) can use it.
+
+### What FastAPI is, in one paragraph
+
+FastAPI maps Python functions to URLs. You declare what a request body looks like as a Pydantic model,
+and FastAPI parses the JSON, validates it (bad input gets an automatic `422` with the reason), and
+calls your function with a typed object. You declare the response model the same way, and FastAPI
+validates your return value and serializes it to JSON. From those same models it generates an OpenAPI
+schema and an interactive docs page at `/docs`. It runs on **uvicorn**, the actual web server (an ASGI
+server) that listens on the port and hands requests to the app.
+
+### The endpoints (`api/app.py`, `api/schemas.py`)
+
+| endpoint | body | returns |
+|---|---|---|
+| `POST /query` | `{"question": "..."}` (3 to 500 chars) | `AgentResponse`: answer, route, players, citations, sql, mode, latency_ms, timings_ms, warnings |
+| `GET /health` | | status, mode (claude/offline), model, players, games, chunks, startup_ms, uptime_s |
+| `GET /docs` | | interactive docs, generated from the models |
+
+The response model of `/query` **is** `AgentResponse` from `agent/models.py`, the one step 4 built.
+There is no second "API version" of the shape to keep in sync, and `tests/test_api.py` checks that the
+OpenAPI schema points at it.
+
+### Design decision 1: load once, at startup
+
+Building the agent is the slow part: compiling the graph, opening Chroma, and the first embedding call,
+which loads the ~80 MB ONNX model (about 0.4 s). FastAPI's **lifespan** hook runs once when the server
+starts, before it accepts requests. `create_app()` does all the loading there and stores the agent on
+`app.state`, and every request reuses it. A test (`test_agent_is_loaded_once_not_per_request`) counts
+the loader calls to prove it. The hook also runs one warm-up search so request #1 isn't the slow one.
+
+`create_app(loader=...)` takes the loader as an argument. Production uses the real one; the tests pass
+one that builds the agent with a scripted brain and a fake vector store. That's **dependency injection**,
+the same trick the step-4 graph tests used, one level up.
+
+### Design decision 2: a sync endpoint, on purpose
+
+FastAPI accepts `async def` or plain `def` endpoints. `async def` runs on the event loop, the single
+thread that serves every connection, so any blocking call inside it (the anthropic SDK, SQLite, Chroma
+are all blocking) freezes the whole server until it returns. A plain `def` endpoint runs in a worker
+thread pool instead. So `query()` is `def`. With 4 concurrent clients the offline benchmark still
+answers every request, at about 630 ms p50 instead of 190 ms, because CPU-bound embedding work shares
+the cores.
+
+### Design decision 3: two latency numbers, both logged
+
+- **`latency_ms` in the body** is measured by `Agent.ask()` around the graph. `timings_ms` splits it per
+  node (`route`, `sql_1`, `repair_sql`, `rag`, `synthesize`), so you can see *where* the time goes.
+- **`X-Process-Time-Ms` header** is measured by an HTTP **middleware** (a function that wraps every
+  request) around the whole request, including validation and JSON encoding.
+
+Every request also gets an `X-Request-ID` (yours if you send one) and one log line. `/query` adds a
+JSON log line with the route, mode, latency, per-node timings and an `over_target` flag, so finding
+slow questions in the logs is a `grep over_target\": true`.
+
+### Design decision 4: fail soft, then fail clearly
+
+Step 4 already made model failures degrade: if Claude is down or the key is wrong, the node falls back
+to the offline brain and adds a warning. The API keeps that: you get a `200` with `mode: "offline"`
+and the reason in `warnings` (`test_model_outage_degrades_instead_of_failing`). Two additions here:
+
+- **A per-call timeout** (`NBA_LLM_TIMEOUT`, default 20 s, and 1 retry instead of the SDK's 10 minutes
+  and 2 retries). A hung call now fails fast and falls back instead of holding a request open.
+- **A catch-all exception handler**. Anything the graph doesn't catch is a real bug; it's logged with a
+  stack trace and returned as JSON `{"detail": ..., "request_id": ...}` with a `500`, so the client can
+  quote the request id.
+
+## Stage 10: Latency benchmark (`eval/latency_bench.py`, `nba-bench`)
+
+The target is "structured JSON responses in under 4.0 s". The benchmark sends the 50 eval questions to
+a running server and reports p50, p95 and max, the share under 4.0 s, a breakdown by route, and mean
+time per graph node. It times the request from the **client** side, since that's what a user waits for.
+
+**Why p95 and not the average?** Averages hide the slow tail. "p95 = 3.2 s" means 95% of questions
+were answered in 3.2 s or less; that's the number to hold under 4.0 s.
+
+Offline results (keyword router, no model calls), 150 requests, one client
+([eval/latency_offline.md](../eval/latency_offline.md)):
+
+| p50 | p95 | max | under 4.0 s |
+|---|---|---|---|
+| 193 ms | 251 ms | 431 ms | 100% |
+
+Almost all of it is the `rag` node (~200 ms: embedding the query and searching Chroma, once per player).
+SQL questions take under 10 ms.
+
+**What this doesn't tell you yet.** The build sandbox has no Anthropic API key, so the Claude numbers
+have not been measured. In Claude mode each question makes two model calls (plan, then synthesize),
+plus a third only if the SQL fails. Those calls will dominate the latency. Measure them with:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+nba-serve &              # or: docker compose up
+nba-bench --repeat 2 --write   # writes eval/latency_claude.md
+```
+
+If p95 comes in over 4.0 s, the levers, from least to most change: lower `NBA_LLM_MAX_TOKENS` (answers
+are short), use a faster model (`NBA_LLM_MODEL=claude-sonnet-5-5` or `claude-haiku-5-5`) and re-run
+`nba-agent-eval` to check routing accuracy didn't drop, or embed the query once per question instead of
+once per player in `retrieval_tool.py`.
+
+## Stage 11: Docker (`Dockerfile`, `docker-compose.yml`)
+
+A Docker **image** is a frozen filesystem with everything the app needs (Python, the libraries, the
+code, the data). A **container** is a running copy of it. The point is that "works on my machine" turns
+into "works on any machine with Docker".
+
+How the `Dockerfile` is built, step by step:
+
+1. **Two stages.** The `builder` stage creates a virtualenv and `pip install`s the dependencies. The final
+   stage starts from a fresh `python:3.13-slim` and copies only the finished virtualenv over, so pip's
+   leftovers never reach the image.
+2. **Layer caching.** Each instruction is a cached layer. `pyproject.toml` is copied and installed
+   *before* the rest of the code, so editing code doesn't re-download every dependency.
+3. **Data baked in.** `data/nba.sqlite` and the 60 reports are copied in, then `RUN python -m
+   nba_agent.rag.index` builds the Chroma index **during the build**. That also downloads the embedding
+   model into the image. So a container never downloads anything at startup, starts in about a second,
+   and every container has the same index. (`data/chroma` is in `.dockerignore`, so your local index
+   never leaks into the image.)
+4. **Non-root user.** The app runs as `app` (uid 10001), not root.
+5. **Healthcheck.** Docker calls `/health` every 30 s and marks the container `healthy` or `unhealthy`.
+6. **One process.** `uvicorn` with one worker; requests run in its thread pool. Each extra worker would
+   load its own copy of the embedding model, so scale by running more containers instead.
+
+`docker-compose.yml` is the "how to run it" file: build the image, map port 8000, and pass settings in
+as environment variables. The API key comes from your shell or a `.env` file (git-ignored and
+docker-ignored), never from the image, so the image is safe to share. With no key the container runs
+in offline mode.
+
+The image is about 1.4 GB, mostly onnxruntime, ChromaDB and pandas. It was built and run in the build
+sandbox: `/health` reported 2,586 games and 383 chunks, the container went `healthy`, and the offline
+benchmark through the container gave p50 180 ms and p95 221 ms.
+
+### Tests (`tests/test_api.py`)
+
+12 tests, using FastAPI's `TestClient` as a context manager so the lifespan runs just like under uvicorn:
+health contents, the `/query` body validates as `AgentResponse` with the right citations, latency
+headers and the log line, load-once, `422` on bad bodies, graceful degradation, JSON `500`, the OpenAPI
+schema, and the benchmark's percentile math.
+
+### Try it
+
+```bash
+nba-serve --offline                       # http://127.0.0.1:8000/docs for the interactive page
+curl -s localhost:8000/query -H 'content-type: application/json' \
+     -d '{"question": "Which rookie led the NBA in blocks?"}' | python -m json.tool
+docker compose up --build                 # same API, in a container
+```
