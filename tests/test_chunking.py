@@ -34,3 +34,11 @@ def test_window_splits_and_overlaps():
     parts = window(text, max_words=10, overlap_words=2)
     assert len(parts) > 2
     assert parts[1].split()[:2] == parts[0].split()[-2:]
+
+
+def test_bm25_and_rrf():
+    from nba_agent.rag.bm25 import BM25, reciprocal_rank_fusion
+
+    idx = BM25(["a", "b"], ["SGA steals passing lanes", "Jokic passing hub"])
+    assert idx.search("SGA steals", k=2)[0][0] == "a"
+    assert reciprocal_rank_fusion([["x", "y"], ["y", "z"]])[0] == "y"

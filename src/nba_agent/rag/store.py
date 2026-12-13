@@ -8,6 +8,7 @@ import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 
 from nba_agent import config
+from nba_agent.rag.bm25 import BM25, reciprocal_rank_fusion
 from nba_agent.rag.chunking import Chunk
 
 # all-MiniLM-L6-v2 (ONNX, 384-dim) runs locally on CPU: no API key needed.
@@ -50,11 +51,43 @@ def get_collection(client: chromadb.ClientAPI | None = None, name: str = config.
     return (client or get_client()).get_collection(name, embedding_function=_EMBED)
 
 
-def retrieve(query: str, k: int = config.TOP_K, player_slug: str | None = None, collection=None) -> list[Hit]:
+_BM25_CACHE: dict[int, BM25] = {}
+
+
+def _bm25_for(col) -> BM25:
+    key = id(col)
+    if key not in _BM25_CACHE:
+        data = col.get(include=["documents"])
+        _BM25_CACHE[key] = BM25(data["ids"], data["documents"])
+    return _BM25_CACHE[key]
+
+
+def retrieve(query: str, k: int = config.TOP_K, player_slug: str | None = None, collection=None,
+             mode: str = config.RETRIEVAL_MODE, candidates: int = 20) -> list[Hit]:
+    """Top-k chunks for a query.
+
+    mode="dense": cosine similarity over MiniLM embeddings only.
+    mode="hybrid": take the top `candidates` from dense and from BM25, then
+    merge the two rankings with reciprocal rank fusion.
+    """
     col = collection or get_collection()
     where = {"player_slug": player_slug} if player_slug else None
-    res = col.query(query_texts=[query], n_results=k, where=where)
-    return [
-        Hit(chunk_id=i, text=d, score=1 - dist, metadata=m)
+    n = k if mode == "dense" else max(k, candidates)
+    res = col.query(query_texts=[query], n_results=n, where=where)
+    dense = {
+        i: Hit(chunk_id=i, text=d, score=1 - dist, metadata=m)
         for i, d, dist, m in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])
-    ]
+    }
+    if mode == "dense":
+        return list(dense.values())[:k]
+
+    lexical = [i for i, _ in _bm25_for(col).search(query, k=candidates * 3)]
+    if player_slug:
+        lexical = [i for i in lexical if i.startswith(player_slug + "/")]
+    fused = reciprocal_rank_fusion([list(dense), lexical[:candidates]])[:k]
+    missing = [i for i in fused if i not in dense]
+    if missing:
+        extra = col.get(ids=missing, include=["documents", "metadatas"])
+        for i, d, m in zip(extra["ids"], extra["documents"], extra["metadatas"]):
+            dense[i] = Hit(chunk_id=i, text=d, score=0.0, metadata=m)
+    return [dense[i] for i in fused]

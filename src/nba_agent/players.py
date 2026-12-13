@@ -22,6 +22,7 @@ class Player:
     slug: str
     team: str
     position: str
+    aliases: tuple[str, ...] = ()
 
 
 def strip_accents(text: str) -> str:
@@ -52,6 +53,7 @@ def load_players(path: Path = PLAYERS_FILE) -> tuple[Player, ...]:
             slug=e.get("slug") or slugify(e["name"]),
             team=e.get("team", ""),
             position=e.get("position", ""),
+            aliases=tuple(e.get("aliases") or ()),
         )
         for e in entries
     )

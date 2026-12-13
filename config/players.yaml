@@ -1,25 +1,26 @@
 # The 20 players the agent covers (picked by Dev). Edit this list, then re-run
 # `nba-ingest`. Only `name` is required. `player_id` (NBA.com personId) is looked
 # up from nba_api's offline player table when omitted. `team` (2023-24 team)
-# and `position` are display metadata for the reports and the agent.
+# and `position` are display metadata. `aliases` are nicknames added to each
+# chunk's header so queries like "SGA" retrieve the right player.
 players:
-  - {name: Stephen Curry,           team: GSW, position: PG}
-  - {name: Klay Thompson,           team: GSW, position: SG}
-  - {name: Kevin Durant,            team: PHX, position: PF}
-  - {name: LeBron James,            team: LAL, position: SF}
-  - {name: James Harden,            team: LAC, position: PG}
-  - {name: Jayson Tatum,            team: BOS, position: SF}
-  - {name: Luka Doncic,             team: DAL, position: PG}
-  - {name: Shai Gilgeous-Alexander, team: OKC, position: PG}
-  - {name: Giannis Antetokounmpo,   team: MIL, position: PF}
-  - {name: Jalen Brunson,           team: NYK, position: PG}
-  - {name: Victor Wembanyama,       team: SAS, position: C}
-  - {name: Tyrese Haliburton,       team: IND, position: PG}
-  - {name: Nikola Jokic,            team: DEN, position: C}
-  - {name: Devin Booker,            team: PHX, position: SG}
-  - {name: Draymond Green,          team: GSW, position: PF}
-  - {name: Tyrese Maxey,            team: PHI, position: PG}
-  - {name: Bam Adebayo,             team: MIA, position: C}
-  - {name: Donovan Mitchell,        team: CLE, position: SG}
-  - {name: Cade Cunningham,         team: DET, position: PG}
-  - {name: Anthony Edwards,         team: MIN, position: SG}
+  - {name: Stephen Curry,           team: GSW, position: PG, aliases: [Steph]}
+  - {name: Klay Thompson,           team: GSW, position: SG, aliases: [Klay]}
+  - {name: Kevin Durant,            team: PHX, position: PF, aliases: [KD]}
+  - {name: LeBron James,            team: LAL, position: SF, aliases: [LeBron, King James]}
+  - {name: James Harden,            team: LAC, position: PG, aliases: [The Beard]}
+  - {name: Jayson Tatum,            team: BOS, position: SF, aliases: [JT]}
+  - {name: Luka Doncic,             team: DAL, position: PG, aliases: [Luka]}
+  - {name: Shai Gilgeous-Alexander, team: OKC, position: PG, aliases: [SGA, Shai]}
+  - {name: Giannis Antetokounmpo,   team: MIL, position: PF, aliases: [Giannis, Greek Freak]}
+  - {name: Jalen Brunson,           team: NYK, position: PG, aliases: [Brunson]}
+  - {name: Victor Wembanyama,       team: SAS, position: C, aliases: [Wemby, Wembanyama]}
+  - {name: Tyrese Haliburton,       team: IND, position: PG, aliases: [Hali]}
+  - {name: Nikola Jokic,            team: DEN, position: C, aliases: [Jokic, Joker]}
+  - {name: Devin Booker,            team: PHX, position: SG, aliases: [Book]}
+  - {name: Draymond Green,          team: GSW, position: PF, aliases: [Draymond, Dray]}
+  - {name: Tyrese Maxey,            team: PHI, position: PG, aliases: [Maxey]}
+  - {name: Bam Adebayo,             team: MIA, position: C, aliases: [Bam]}
+  - {name: Donovan Mitchell,        team: CLE, position: SG, aliases: [Spida]}
+  - {name: Cade Cunningham,         team: DET, position: PG, aliases: [Cade]}
+  - {name: Anthony Edwards,         team: MIN, position: SG, aliases: [Ant, Ant-Man]}

@@ -16,6 +16,7 @@ COLLECTION_NAME = os.getenv("NBA_COLLECTION", "scouting_reports")
 SEASONS = ("2022-23", "2023-24")
 
 # Chunking defaults (chosen by the retrieval eval, see eval/results.md)
-CHUNK_MAX_WORDS = int(os.getenv("NBA_CHUNK_MAX_WORDS", "120"))
-CHUNK_OVERLAP_WORDS = int(os.getenv("NBA_CHUNK_OVERLAP_WORDS", "20"))
+CHUNK_MAX_WORDS = int(os.getenv("NBA_CHUNK_MAX_WORDS", "60"))
+CHUNK_OVERLAP_WORDS = int(os.getenv("NBA_CHUNK_OVERLAP_WORDS", "10"))
 TOP_K = int(os.getenv("NBA_TOP_K", "5"))
+RETRIEVAL_MODE = os.getenv("NBA_RETRIEVAL_MODE", "dense")  # "dense" or "hybrid"

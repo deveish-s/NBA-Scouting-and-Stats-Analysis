@@ -24,7 +24,8 @@ from pathlib import Path
 
 import yaml
 
-from nba_agent.players import slugify
+from nba_agent import config
+from nba_agent.players import by_slug, slugify
 
 FRONT_MATTER = re.compile(r"^---\n(.*?)\n---\n(.*)$", re.S)
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
@@ -98,14 +99,23 @@ def window(text: str, max_words: int, overlap_words: int) -> list[str]:
     return chunks
 
 
+def _display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(config.ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def chunk_report(report: Report, max_words: int, overlap_words: int) -> list[Chunk]:
     meta = report.meta
     sources = meta.get("sources") or []
+    player = by_slug().get(report.player_slug)
+    names = meta["player"] + (f" ({', '.join(player.aliases)})" if player and player.aliases else "")
     out: list[Chunk] = []
     for s_idx, (heading, text) in enumerate(split_sections(report.body)):
         for c_idx, piece in enumerate(window(text, max_words, overlap_words)):
             chunk_id = f"{report.player_slug}/{report.report_id}#{slugify(heading)}-{c_idx}"
-            header = f"{meta['player']} | {meta.get('title', report.report_id)} | {heading}"
+            header = f"{names} | {meta.get('title', report.report_id)} | {heading}"
             out.append(Chunk(
                 chunk_id=chunk_id,
                 text=f"{header}\n{piece}",
@@ -117,7 +127,7 @@ def chunk_report(report: Report, max_words: int, overlap_words: int) -> list[Chu
                     "section": heading,
                     "section_index": s_idx,
                     "chunk_index": c_idx,
-                    "source_path": report.path.as_posix(),
+                    "source_path": _display_path(report.path),
                     "sources": "; ".join(sources),
                     "date": str(meta.get("date", "")),
                 },
