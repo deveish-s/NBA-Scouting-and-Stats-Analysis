@@ -1,3 +1,7 @@
+
+
+<img width="1058" height="667" alt="Screenshot 2026-12-13 182430" src="https://github.com/user-attachments/assets/30c4db21-7f32-4750-aa23-47524d2485e1" />
+<img width="866" height="458" alt="Screenshot 2026-12-13 182408" src="https://github.com/user-attachments/assets/687ff0d8-ba3b-4c41-a569-6f25c0de82db" />
 # NBA Scouting & Stats Analysis Agent
 
 An agent that answers basketball questions by combining **SQL over player game logs** with
