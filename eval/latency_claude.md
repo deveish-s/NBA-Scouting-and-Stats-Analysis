@@ -1,9 +1,6 @@
 # Latency benchmark (claude mode)
 
-Run: `http://127.0.0.1:8000, concurrency 1`, 100 requests, 0 errors. Target: p95 under 4.0 s (client-measured, end to end).
-
-Measured by Dev on their own machine (Windows) on 2026-12-13 with `nba-bench --repeat 2 --write`,
-model `claude-opus-5-5` at effort `low`. Copied here from that run's output.
+Run: `nba-bench --url ... --repeat 2 --concurrency 1`, 100 requests, 0 errors. Target: p95 under 4.0 s (client-measured, end to end).
 
 | metric | value |
 |---|---|
