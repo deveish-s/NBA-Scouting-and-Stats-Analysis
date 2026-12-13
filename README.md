@@ -26,6 +26,14 @@ report citation (`[R1]`, `[R2]`, `[R4]`, `[R5]`) pointing to the exact file and 
 
 ![Curry off-ball defense question routed to rag, with report citations](docs/media/demo-curry-off-ball-defense.gif)
 
+**Judgement questions use both sources.** "Is fouling Giannis a good strategy given his free throw
+shooting?" routes to `both`. The agent pulls his free-throw numbers from the game logs (65.7% on
+10.7 attempts per game in 2023-24, `[S1]`, with the SQL shown) and weighs them against his scouting
+reports (`[R1]`..`[R3]`). It then works out the trade-off itself (about 1.3 points per trip) and says
+what the sources can't settle, rather than overclaiming.
+
+![Fouling Giannis question routed to both, with SQL and report citations](docs/media/demo-giannis-fouling.gif)
+
 **SQL + scouting reports in one answer.** "Why did Tatum's scoring drop in 2023-24?" routes to `both`:
 the numbers come from the game logs `[S1]` and the context from season-review report chunks (`[R1]`, `[R4]`, `[R5]`),
 each citation carrying its source file and chunk id. The agent also says what the sources *can't*
