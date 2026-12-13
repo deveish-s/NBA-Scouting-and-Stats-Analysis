@@ -4,7 +4,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+import sys
+
 import chromadb
+from chromadb.errors import NotFoundError
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 
 from nba_agent import config
@@ -47,8 +50,23 @@ def build_collection(chunks: list[Chunk], client: chromadb.ClientAPI | None = No
     return col
 
 
-def get_collection(client: chromadb.ClientAPI | None = None, name: str = config.COLLECTION_NAME):
-    return (client or get_client()).get_collection(name, embedding_function=_EMBED)
+def get_collection(client: chromadb.ClientAPI | None = None, name: str = config.COLLECTION_NAME,
+                   build_if_missing: bool = True):
+    """Open the report index. If it doesn't exist yet (a fresh clone, or a machine where
+    only the Docker image has one), build it from data/reports first, so nba-ask,
+    nba-agent-eval and nba-serve work without a separate nba-index step."""
+    client = client or get_client()
+    try:
+        return client.get_collection(name, embedding_function=_EMBED)
+    except NotFoundError:
+        if not build_if_missing:
+            raise
+    from nba_agent.rag.chunking import chunk_corpus
+
+    print(f"No Chroma index '{name}' at {config.CHROMA_DIR}; building it from {config.REPORTS_DIR} "
+          "(one time, about 20 s)...", file=sys.stderr, flush=True)
+    chunks = chunk_corpus(config.REPORTS_DIR, config.CHUNK_MAX_WORDS, config.CHUNK_OVERLAP_WORDS)
+    return build_collection(chunks, client, name=name)
 
 
 _BM25_CACHE: dict[int, BM25] = {}

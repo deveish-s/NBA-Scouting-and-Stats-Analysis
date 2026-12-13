@@ -38,7 +38,7 @@ model call. On `both`, SQL runs first so it can find the player for questions th
 | ChromaDB index | done | **383 chunks** with citation metadata |
 | Retrieval eval | done | 30 queries: **93% hit@5**, 93% hit@3, 77% hit@1 |
 | LangGraph router agent | done | routes to SQL, RAG or both; safe SQL tool; cited answers; 50-question routing eval |
-| FastAPI + Docker | done | `POST /query`, `/health`; offline p95 **251 ms**; Claude-mode latency: measure with `nba-bench` (see below) |
+| FastAPI + Docker | done | `POST /query`, `/health`; Claude mode p50 **5.6 s**, p95 8.5 s; offline p95 251 ms (see Latency) |
 
 ## Quick start
 
@@ -97,8 +97,10 @@ Example response (trimmed):
 Settings (env vars): `NBA_LLM` (auto/claude/offline), `NBA_LLM_MODEL` (default `claude-opus-5-5`),
 `NBA_LLM_EFFORT` (low), `NBA_LLM_TIMEOUT` (20 s per model call), `LOG_LEVEL`.
 
-`data/nba.sqlite` is committed, so you can skip `nba-ingest`. The Chroma index is not committed;
-build it with `nba-index`.
+`data/nba.sqlite` is committed, so you can skip `nba-ingest`. The Chroma index is not committed.
+`nba-index` builds it, and `nba-ask`, `nba-agent-eval` and `nba-serve` build it automatically the first
+time if it's missing (about 20 s). The index inside the Docker image is separate from the one on
+your machine.
 
 ```python
 from nba_agent.agent import Agent
@@ -195,18 +197,20 @@ questions to the running API and reports p50, p95, max and the share under 4.0 s
 
 | mode | requests | p50 | p95 | max | under 4.0 s |
 |---|---|---|---|---|---|
+| Claude, `claude-opus-5-5` at effort low ([eval/latency_claude.md](eval/latency_claude.md)) | 100 | 5.6 s | 8.5 s | 15.2 s | 13% |
 | offline ([eval/latency_offline.md](eval/latency_offline.md)) | 150 | 193 ms | 251 ms | 431 ms | 100% |
-| Claude | not measured yet | | | | |
 
-The offline number is the floor: SQL, retrieval and HTTP overhead without model calls. The build
-sandbox has no Anthropic API key, so the Claude row has to be measured on a machine with one:
+**Claude mode does not meet the 4.0 s target yet**: 13% of questions finish under 4.0 s. The
+offline row is the floor (SQL, retrieval and HTTP without model calls), so nearly all of the time is
+the two model calls. Mean time per node in Claude mode: `synthesize` 3.3 s, `route` 1.9 s, `rag` 0.7 s,
+`sql` 6 ms, and `repair_sql` 4.0 s on the questions where the first SQL failed. Speeding it up was
+left for later; the levers are listed in
+[docs/walkthrough.md](docs/walkthrough.md#stage-10-latency-benchmark-evallatency_benchpy-nba-bench).
+
+Re-measure with:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
 docker compose up -d --build
 nba-bench --repeat 2 --write     # writes eval/latency_claude.md
 ```
-
-Claude mode makes two model calls per question (plan, synthesize), so those will dominate. If p95 is
-over 4.0 s, see the levers in [docs/walkthrough.md](docs/walkthrough.md#stage-10-latency-benchmark-evallatency_benchpy-nba-bench).
-
