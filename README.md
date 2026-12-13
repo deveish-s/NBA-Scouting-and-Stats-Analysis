@@ -3,8 +3,8 @@
 An agent that answers basketball questions by combining **SQL over player game logs** with
 **retrieval over scouting reports**, and cites where each claim came from.
 
-Current status: the data layer and RAG foundation are done. The LangGraph agent and the FastAPI/Docker
-service come next.
+Current status: the data layer, RAG index and LangGraph agent are done. The FastAPI/Docker service
+comes next.
 
 | component | status | numbers |
 |---|---|---|
@@ -12,7 +12,7 @@ service come next.
 | Scouting reports | done | **60 reports** (3 per player) |
 | ChromaDB index | done | **383 chunks** with citation metadata |
 | Retrieval eval | done | 30 queries: **93% hit@5**, 93% hit@3, 77% hit@1 |
-| LangGraph router agent | next | |
+| LangGraph router agent | done | routes to SQL, RAG or both; safe SQL tool; cited answers; 50-question routing eval |
 | FastAPI + Docker | next | |
 
 ## Quick start
@@ -26,6 +26,8 @@ nba-ingest --source mirror    # or: the same NBA.com box scores from a GitHub CS
 python scripts/generate_season_reviews.py
 nba-index                     # chunk + embed + store in data/chroma
 nba-eval                      # retrieval metrics; --sweep to tune, --show-misses to debug
+nba-ask "How does SGA generate steals?"   # ask the agent; prints the JSON response
+nba-agent-eval --write        # routing + evidence eval over 50 questions
 pytest
 ```
 
@@ -33,10 +35,18 @@ pytest
 build it with `nba-index`.
 
 ```python
-from nba_agent.rag.store import retrieve
-for hit in retrieve("Can Bam Adebayo shoot threes?", k=3):
-    print(hit.score, hit.citation)
+from nba_agent.agent import Agent
+res = Agent().ask("Which rookie led the NBA in blocks?")
+print(res.route, res.players)        # both ['victor-wembanyama']
+print(res.answer)
+for c in res.citations:
+    print(c.id, c.label, c.source)
 ```
+
+**Claude vs offline mode.** With Anthropic credentials (`ant auth login`, or set `ANTHROPIC_API_KEY`)
+the agent routes and answers with Claude (`claude-opus-5-5`). Without them it falls back to a keyword
+router and template answers, so everything, including the tests, runs with no key. Force one with
+`NBA_LLM=claude` or `NBA_LLM=offline`.
 
 ## Layout
 
@@ -51,11 +61,20 @@ src/nba_agent/
   rag/store.py                ChromaDB build + retrieve() with citations
   rag/bm25.py                 optional keyword ranking for hybrid search
   eval/retrieval_eval.py      hit@k / MRR eval and parameter sweep
+  eval/agent_eval.py          routing accuracy + evidence eval for the agent
+  agent/graph.py              the LangGraph: route -> sql (-> repair) -> rag -> synthesize
+  agent/llm.py                Claude calls (structured outputs) + offline fallback
+  agent/sql_tool.py           read-only, authorizer-guarded SQL execution
+  agent/retrieval_tool.py     player-filtered report search
+  agent/offline.py            keyword router, SQL templates, template answers
+  agent/entities.py           player / opponent name matching
 scripts/generate_season_reviews.py
 data/nba.sqlite               game logs
 data/reports/<player>/        offense.md, defense.md, season-review-2023-24.md
 eval/queries.jsonl            30 labelled test queries
 eval/results.md               tuning results and caveats
+eval/agent_queries.jsonl      50 routing questions (40 dev, 10 held out)
+eval/agent_results_*.md       agent eval output per mode
 docs/walkthrough.md           how and why each piece was built
 ```
 
@@ -80,3 +99,20 @@ Summary: dense MiniLM embeddings, 60-word section-aware chunks with 10-word over
 in each chunk's header fixed queries like "SGA". BM25 hybrid search was tested and made results worse
 on this corpus. The queries were written by the report author, so treat the numbers as optimistic.
 Full details are in [eval/results.md](eval/results.md).
+
+## Agent eval
+
+`nba-agent-eval` checks two things per question: did the router pick an acceptable route, and did
+the source it used actually contain the answer (a relevant report section, or SQL rows with the
+expected values). Offline mode results ([eval/agent_results_offline.md](eval/agent_results_offline.md)):
+
+| split | questions | route accuracy | evidence found |
+|---|---|---|---|
+| dev | 40 | 100% | 100% |
+| holdout | 10 | 60% | 60% |
+
+On the 30 retrieval-eval questions, routing lifts evidence found from 93% (RAG only) to 100%: the two
+misses (a question naming no player, and a cross-player games-played question) now go through SQL.
+The keyword router was written while looking at the dev questions, so its dev score is overfit; the
+held-out 60% is the honest number for it, and the reason Claude does the routing. Run
+`nba-agent-eval --write` with credentials to produce `eval/agent_results_claude.md`.
