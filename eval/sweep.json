@@ -1,0 +1,1596 @@
+[
+  {
+    "mode": "dense",
+    "max_words": 40,
+    "overlap": 0,
+    "n_chunks": 474,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8222222222222222,
+    "misses": [
+      {
+        "id": "q05",
+        "query": "What kind of passer is James Harden in pick-and-roll?",
+        "rank": 2,
+        "top": [
+          "stephen-curry/offense#playmaking",
+          "james-harden/offense#playmaking",
+          "james-harden/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#scoring-distribution-and-shot-diet"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 2,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#top-scoring-games",
+          "anthony-edwards/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/season-review-2023-24#season-stat-line",
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 40,
+    "overlap": 10,
+    "n_chunks": 520,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9,
+      "5": 0.9
+    },
+    "mrr": 0.8111111111111111,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 2,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/defense#game-plan-notes",
+          "stephen-curry/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 2,
+        "top": [
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend",
+          "jalen-brunson/offense#shooting"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#scoring-profile",
+          "james-harden/offense#playmaking",
+          "james-harden/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 2,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#top-scoring-games",
+          "anthony-edwards/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/season-review-2023-24#season-stat-line",
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 60,
+    "overlap": 0,
+    "n_chunks": 383,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8222222222222222,
+    "misses": [
+      {
+        "id": "q05",
+        "query": "What kind of passer is James Harden in pick-and-roll?",
+        "rank": 2,
+        "top": [
+          "stephen-curry/offense#playmaking",
+          "james-harden/offense#playmaking",
+          "james-harden/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 2,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#top-scoring-games",
+          "anthony-edwards/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "jalen-brunson/season-review-2023-24#season-stat-line"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 60,
+    "overlap": 10,
+    "n_chunks": 383,
+    "hit_at": {
+      "1": 0.7666666666666667,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8388888888888888,
+    "misses": [
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 2,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#top-scoring-games",
+          "anthony-edwards/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "jalen-brunson/season-review-2023-24#season-stat-line"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 90,
+    "overlap": 0,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8166666666666665,
+    "misses": [
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 3,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#season-stat-line",
+          "anthony-edwards/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "cade-cunningham/season-review-2023-24#year-over-year-trend"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 90,
+    "overlap": 10,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8166666666666665,
+    "misses": [
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 3,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#season-stat-line",
+          "anthony-edwards/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "cade-cunningham/season-review-2023-24#year-over-year-trend"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 150,
+    "overlap": 0,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8166666666666665,
+    "misses": [
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 3,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#season-stat-line",
+          "anthony-edwards/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "cade-cunningham/season-review-2023-24#year-over-year-trend"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dense",
+    "max_words": 150,
+    "overlap": 10,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7333333333333333,
+      "3": 0.9333333333333333,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8166666666666665,
+    "misses": [
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": 3,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q08",
+        "query": "How does SGA generate steals on defense?",
+        "rank": 3,
+        "top": [
+          "shai-gilgeous-alexander/offense#shooting",
+          "shai-gilgeous-alexander/offense#offensive-limitations",
+          "shai-gilgeous-alexander/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": 2,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/offense#scoring-profile",
+          "jalen-brunson/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": null,
+        "top": [
+          "james-harden/offense#playmaking",
+          "james-harden/offense#scoring-profile",
+          "james-harden/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 3,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#season-stat-line",
+          "anthony-edwards/season-review-2023-24#top-scoring-games"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": null,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "cade-cunningham/season-review-2023-24#year-over-year-trend"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 40,
+    "overlap": 0,
+    "n_chunks": 474,
+    "hit_at": {
+      "1": 0.7666666666666667,
+      "3": 0.8666666666666667,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.8244444444444443,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 3,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/defense#development-outlook",
+          "stephen-curry/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q12",
+        "query": "What does Wembanyama most need to improve physically?",
+        "rank": null,
+        "top": [
+          "victor-wembanyama/season-review-2023-24#scoring-distribution-and-shot-diet",
+          "victor-wembanyama/offense#shooting",
+          "victor-wembanyama/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 5,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/season-review-2023-24#wins-losses-and-home-away-splits"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#scoring-distribution-and-shot-diet",
+          "anthony-edwards/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "devin-booker/defense#durability-and-availability",
+          "donovan-mitchell/defense#durability-and-availability",
+          "lebron-james/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 2,
+        "top": [
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes",
+          "luka-doncic/offense#best-lineup-fit"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 40,
+    "overlap": 10,
+    "n_chunks": 520,
+    "hit_at": {
+      "1": 0.7,
+      "3": 0.8333333333333334,
+      "5": 0.9
+    },
+    "mrr": 0.7761111111111111,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 2,
+        "top": [
+          "stephen-curry/defense#development-outlook",
+          "stephen-curry/defense#game-plan-notes",
+          "stephen-curry/offense#offensive-limitations"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 3,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q12",
+        "query": "What does Wembanyama most need to improve physically?",
+        "rank": null,
+        "top": [
+          "victor-wembanyama/season-review-2023-24#scoring-distribution-and-shot-diet",
+          "victor-wembanyama/defense#development-outlook",
+          "victor-wembanyama/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 4,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/season-review-2023-24#year-over-year-trend"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/season-review-2023-24#season-stat-line",
+          "anthony-edwards/season-review-2023-24#scoring-distribution-and-shot-diet"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "lebron-james/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 2,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/defense#game-plan-notes",
+          "luka-doncic/offense#role-and-archetype"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 60,
+    "overlap": 0,
+    "n_chunks": 383,
+    "hit_at": {
+      "1": 0.6333333333333333,
+      "3": 0.8,
+      "5": 0.9
+    },
+    "mrr": 0.7327777777777776,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 4,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q05",
+        "query": "What kind of passer is James Harden in pick-and-roll?",
+        "rank": 2,
+        "top": [
+          "stephen-curry/offense#playmaking",
+          "james-harden/offense#playmaking",
+          "james-harden/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#wins-losses-and-home-away-splits",
+          "luka-doncic/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q12",
+        "query": "What does Wembanyama most need to improve physically?",
+        "rank": 5,
+        "top": [
+          "victor-wembanyama/defense#development-outlook",
+          "victor-wembanyama/offense#scoring-profile",
+          "victor-wembanyama/season-review-2023-24#scoring-distribution-and-shot-diet"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 2,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability",
+          "draymond-green/season-review-2023-24#wins-losses-and-home-away-splits"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#scoring-distribution-and-shot-diet",
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 60,
+    "overlap": 10,
+    "n_chunks": 383,
+    "hit_at": {
+      "1": 0.6333333333333333,
+      "3": 0.8,
+      "5": 0.9333333333333333
+    },
+    "mrr": 0.7338888888888887,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 5,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/season-review-2023-24#season-stat-line",
+          "luka-doncic/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q11",
+        "query": "Which rookie led the NBA in blocks and finished second for Defensive Player of the Year?",
+        "rank": 2,
+        "top": [
+          "james-harden/offense#playmaking",
+          "victor-wembanyama/defense#defensive-role",
+          "james-harden/offense#scoring-profile"
+        ]
+      },
+      {
+        "id": "q12",
+        "query": "What does Wembanyama most need to improve physically?",
+        "rank": 4,
+        "top": [
+          "victor-wembanyama/defense#development-outlook",
+          "victor-wembanyama/defense#defensive-role",
+          "victor-wembanyama/season-review-2023-24#scoring-distribution-and-shot-diet"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 3,
+        "top": [
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": 5,
+        "top": [
+          "anthony-edwards/season-review-2023-24#scoring-distribution-and-shot-diet",
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 90,
+    "overlap": 0,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7,
+      "3": 0.8333333333333334,
+      "5": 0.9
+    },
+    "mrr": 0.7705555555555555,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 4,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 3,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role",
+          "anthony-edwards/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 90,
+    "overlap": 10,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7,
+      "3": 0.8333333333333334,
+      "5": 0.9
+    },
+    "mrr": 0.7705555555555555,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 4,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 3,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role",
+          "anthony-edwards/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 150,
+    "overlap": 0,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7,
+      "3": 0.8333333333333334,
+      "5": 0.9
+    },
+    "mrr": 0.7705555555555555,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 4,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 3,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role",
+          "anthony-edwards/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "max_words": 150,
+    "overlap": 10,
+    "n_chunks": 320,
+    "hit_at": {
+      "1": 0.7,
+      "3": 0.8333333333333334,
+      "5": 0.9
+    },
+    "mrr": 0.7705555555555555,
+    "misses": [
+      {
+        "id": "q01",
+        "query": "How do defenses try to slow down Stephen Curry when he doesn't have the ball?",
+        "rank": 4,
+        "top": [
+          "stephen-curry/offense#offensive-limitations",
+          "stephen-curry/offense#role-and-archetype",
+          "stephen-curry/defense#development-outlook"
+        ]
+      },
+      {
+        "id": "q02",
+        "query": "Is Klay Thompson still able to create his own shot off the dribble after his injuries?",
+        "rank": 2,
+        "top": [
+          "klay-thompson/offense#playmaking",
+          "klay-thompson/offense#offensive-limitations",
+          "klay-thompson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "Tell me about Luka Doncic's 73-point game",
+        "rank": null,
+        "top": [
+          "luka-doncic/season-review-2023-24#year-over-year-trend",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/season-review-2023-24#season-stat-line"
+        ]
+      },
+      {
+        "id": "q10",
+        "query": "What moves does Jalen Brunson use to score without elite athleticism?",
+        "rank": null,
+        "top": [
+          "jalen-brunson/defense#rebounding-and-physicality",
+          "jalen-brunson/defense#development-outlook",
+          "jalen-brunson/defense#defensive-role"
+        ]
+      },
+      {
+        "id": "q18",
+        "query": "Why did Draymond Green miss so many games in 2023-24?",
+        "rank": 3,
+        "top": [
+          "draymond-green/season-review-2023-24#year-over-year-trend",
+          "draymond-green/season-review-2023-24#season-stat-line",
+          "draymond-green/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q23",
+        "query": "Donovan Mitchell spacing problems playing next to Mobley and Allen",
+        "rank": 2,
+        "top": [
+          "donovan-mitchell/offense#best-lineup-fit",
+          "donovan-mitchell/offense#role-and-archetype",
+          "donovan-mitchell/defense#game-plan-notes"
+        ]
+      },
+      {
+        "id": "q26",
+        "query": "Anthony Edwards' career high and best scoring games of 2023-24",
+        "rank": null,
+        "top": [
+          "anthony-edwards/season-review-2023-24#year-over-year-trend",
+          "anthony-edwards/defense#defensive-role",
+          "anthony-edwards/offense#role-and-archetype"
+        ]
+      },
+      {
+        "id": "q27",
+        "query": "Which player has never missed time and played 79 games in back-to-back seasons?",
+        "rank": 5,
+        "top": [
+          "donovan-mitchell/defense#durability-and-availability",
+          "devin-booker/defense#durability-and-availability",
+          "tyrese-maxey/defense#durability-and-availability"
+        ]
+      },
+      {
+        "id": "q30",
+        "query": "Who should guard Luka Doncic and how do teams attack him on defense?",
+        "rank": 3,
+        "top": [
+          "luka-doncic/offense#best-lineup-fit",
+          "luka-doncic/offense#role-and-archetype",
+          "luka-doncic/defense#game-plan-notes"
+        ]
+      }
+    ]
+  }
+]
