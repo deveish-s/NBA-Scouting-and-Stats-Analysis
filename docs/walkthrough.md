@@ -377,23 +377,44 @@ Offline results (keyword router, no model calls), 150 requests, one client
 |---|---|---|---|
 | 193 ms | 251 ms | 431 ms | 100% |
 
-Almost all of it is the `rag` node (~200 ms: embedding the query and searching Chroma, once per player).
+In offline mode almost all of it is the `rag` node (~200 ms: embedding the query and searching Chroma, once per player).
 SQL questions take under 10 ms.
 
-**What this doesn't tell you yet.** The build sandbox has no Anthropic API key, so the Claude numbers
-have not been measured. In Claude mode each question makes two model calls (plan, then synthesize),
-plus a third only if the SQL fails. Those calls will dominate the latency. Measure them with:
+**Claude mode, measured.** Dev ran the benchmark against the API on their own machine with an API key
+(`claude-opus-5-5`, effort low, 100 requests; [eval/latency_claude.md](../eval/latency_claude.md)):
 
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-nba-serve &              # or: docker compose up
-nba-bench --repeat 2 --write   # writes eval/latency_claude.md
-```
+| p50 | p95 | max | under 4.0 s |
+|---|---|---|---|
+| 5.6 s | 8.5 s | 15.2 s | 13% |
 
-If p95 comes in over 4.0 s, the levers, from least to most change: lower `NBA_LLM_MAX_TOKENS` (answers
-are short), use a faster model (`NBA_LLM_MODEL=claude-sonnet-5-5` or `claude-haiku-5-5`) and re-run
-`nba-agent-eval` to check routing accuracy didn't drop, or embed the query once per question instead of
-once per player in `retrieval_tool.py`.
+| node | mean |
+|---|---|
+| synthesize | 3.3 s |
+| route | 1.9 s |
+| rag | 0.7 s |
+| sql | 6 ms |
+| repair_sql (when it fires) | 4.0 s |
+
+So **Claude mode misses the 4.0 s target**. The breakdown shows why: two model calls run one after the
+other, and writing the answer (`synthesize`) is the bigger one because output tokens are generated one
+by one. `both` questions are slowest (p95 11.3 s), since they also do the most work and are the ones
+most likely to need `repair_sql`. This is what `timings_ms` is for: without the per-node split you'd
+only know "it's slow", not where.
+
+Speeding it up was left for later. If you pick it up, the levers, from least to most change:
+
+1. **Shorter answers.** Ask for a length limit in `SYNTH_SYSTEM`. Fewer output tokens is the most direct
+   cut to `synthesize`.
+2. **Prompt caching** on the router's system prompt (instructions, schema and roster are the same on
+   every call), which cuts the time to the first token of `route`.
+3. **Fast mode** (`speed="fast"`) on Claude Opus 5.5: same model, faster output, higher price.
+4. **A faster model** for one or both calls (`NBA_LLM_MODEL`), then re-run `nba-agent-eval` to check that
+   routing accuracy held up.
+5. **Fewer repairs.** Look at which questions hit `repair_sql` in the logs and fix the prompt for them.
+6. **Embed the query once per question** instead of once per player in `retrieval_tool.py` (the `rag` node).
+
+Change one thing at a time and re-run `nba-bench` and `nba-agent-eval`, so you know what each change
+bought and what it cost in accuracy.
 
 ## Stage 11: Docker (`Dockerfile`, `docker-compose.yml`)
 

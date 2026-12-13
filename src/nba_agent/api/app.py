@@ -40,18 +40,11 @@ LATENCY_TARGET_MS = 4000.0
 
 
 def _load_agent():
-    """Build the real agent: open the Chroma index (building it if missing) and compile the graph."""
+    """Build the real agent: open the Chroma index (built on first use if missing) and compile the graph."""
     from nba_agent.agent.graph import Agent
     from nba_agent.rag import store
 
-    try:
-        collection = store.get_collection()
-    except Exception:
-        log.warning("no Chroma index at %s; building it now (run nba-index to do this ahead of time)",
-                    config.CHROMA_DIR)
-        from nba_agent.rag.index import main as build_index
-        build_index([])
-        collection = store.get_collection()
+    collection = store.get_collection()  # builds the index first if it's missing
     collection.query(query_texts=["warm-up"], n_results=1)  # loads the embedding model now, not on request 1
     return Agent(collection=collection), collection
 
