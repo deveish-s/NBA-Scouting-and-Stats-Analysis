@@ -10,6 +10,8 @@ it ran and its citations as structured JSON.
 
 ## Demo
 
+Also on its own page: [docs/DEMO.md](docs/DEMO.md).
+
 Captured from the Docker container running locally (Claude mode), queried through the Swagger UI at
 `http://localhost:8000/docs`.
 
