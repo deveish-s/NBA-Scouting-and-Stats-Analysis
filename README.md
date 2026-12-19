@@ -263,3 +263,48 @@ export ANTHROPIC_API_KEY=sk-ant-...
 docker compose up -d --build
 nba-bench --repeat 2 --write     # writes eval/latency_claude.md
 ```
+
+## Where this breaks
+
+Known limits, measured where possible. Each one is a deliberate scope cut, not a hidden bug.
+
+**Data coverage**
+- **The data stops at 2023-24.** The committed DB covers 20 players over two regular seasons
+  (2022-23 and 2023-24), 2,586 game logs. Ask about 2024-25, the playoffs or any other player, and
+  the agent has nothing to look up, so the best it can do is say it doesn't know.
+- **There is no live stats API at query time.** The agent reads only `data/nba.sqlite`. `nba-ingest`
+  can refresh it from stats.nba.com, but that's a manual step, and if stats.nba.com is down or blocks
+  the request there is no automatic fallback to the mirror. A stale DB is served as if it were current.
+
+**Scouting reports**
+- **40 of the 60 reports are AI-drafted**, not written by scouts. Their stat claims were checked
+  against the DB, and every citation carries the AI-drafted label, but the judgments in them (a
+  player's tendencies, how defenses guard him) are only as good as that draft.
+
+**Retrieval**
+- **93% hit@5, but 77% hit@1.** The right section is usually in the top five, often not first. When
+  the synthesizer leans on the top chunk, roughly one answer in four starts from a less relevant one.
+- **The 30 eval questions were written by the same author as the reports**, so they share wording.
+  Real users phrasing things differently will score lower than this.
+
+**Routing**
+- **The offline keyword router gets 60% on the 10 held-out questions** (100% on dev, which it was
+  tuned on). If the Claude call fails (no key, network, rate limit), the agent silently drops to this
+  router, so quality falls off a cliff while the response still looks normal. The only signal is the
+  `warnings` field in the JSON.
+- **Claude routing is 92% on dev and 100% on holdout, but the holdout is only 10 questions.** That
+  is too small to call it solved. Of the three dev misses, two add a SQL step to a reports-only
+  question (extra latency), and one picks `sql` for a `both` question, so the answer has the numbers
+  but not the scouting context.
+
+**SQL**
+- **One repair attempt, then it gives up.** If the model's SQL errors, `repair_sql` gets one try. If
+  that fails too, the answer is written without SQL rows (or from reports only, on `both` questions).
+- **An empty result is not treated as an error.** A query that runs but returns zero rows, for
+  example from a misspelled team abbreviation or the wrong season string, goes straight to synthesis
+  with no repair. Results are also capped at 200 rows and 2 s per query.
+
+**Latency**
+- **Claude mode p95 is 8.5 s** (p50 5.6 s, 13% under the 4.0 s target). Nearly all of that is the two
+  model calls; a failed SQL query adds another 4 s for the repair. There is no response caching, so a
+  repeated question pays the full cost every time.
